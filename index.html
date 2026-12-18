@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Ecosystem — Academy, University, School & Junior</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        // Yorug' palitra: "slate" shkalasi qog'oz/siyoh tonlariga almashtirilgan,
+        // shu sababli JS ichidagi shablonlar ham avtomatik yangi uslubni oladi.
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Onest', 'system-ui', 'sans-serif'],
+                        display: ['Fraunces', 'Georgia', 'serif'],
+                        code: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        'pdp-dark': '#F6F8F7',
+                        'pdp-card': '#FFFFFF',
+                        'pdp-green': '#169A0C',
+                        'pdp-neon': '#1DB510',
+                        white: '#04191E',
+                        slate: {
+                            50: '#04191E', 100: '#0B2329', 200: '#1A3238', 300: '#33484D',
+                            400: '#5A6C70', 500: '#839194', 600: '#A9B4B6', 700: '#D3DCDA',
+                            800: '#E1E8E6', 900: '#EDF2F0', 950: '#FCFDFC'
+                        },
+                        amber: { 200: '#0F7D09', 300: '#0F7D09', 400: '#0F7D09', 500: '#0F7D09' },
+                        yellow: { 300: '#0F7D09' },
+                        sky: { 300: '#1F5FA3', 400: '#1F5FA3' },
+                        purple: { 300: '#6E3AA6', 400: '#6E3AA6', 500: '#6E3AA6' },
+                        emerald: { 300: '#0F7D09', 400: '#1DB510' },
+                        rose: { 400: '#B42318' }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --paper: #F6F8F7;
+            --card: #FFFFFF;
+            --ink: #04191E;
+            --line: #DFE7E4;
+            --green: #1DB510;
+            --green-deep: #0F7D09;
+            --lime: #C6F432;
+            --amber: #1DB510;
+        }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            overflow-x: hidden;
+            font-feature-settings: "tnum" 1;
+        }
+        ::selection { background: var(--lime); color: var(--ink); }
+
+        /* Sarlavhalar: serif — shablon ko'rinishidan qochish uchun */
+        h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600 !important; letter-spacing: -0.015em; }
+        h1 { line-height: 1.05; }
+        h3, h4 { letter-spacing: -0.01em; }
+
+        /* Og'ir vaznlarni yumshatish */
+        .font-black { font-weight: 700 !important; }
+        .font-extrabold { font-weight: 600 !important; }
+
+        /* Yumaloqlikni kamaytirish */
+        .rounded-3xl { border-radius: 14px !important; }
+        .rounded-2xl { border-radius: 10px !important; }
+        .rounded-xl  { border-radius: 8px !important; }
+
+        /* Mono shrift faqat kod uchun */
+        .font-mono { font-family: inherit !important; letter-spacing: 0; }
+        .font-code, #liveCodeEditor, code { font-family: 'JetBrains Mono', monospace !important; } .x-unused { font-family: 'JetBrains Mono', monospace; }
+        .text-\[10px\] { font-size: 11px !important; }
+
+        /* Gradientlar va neon yo'q */
+        .bg-gradient-to-r, .bg-gradient-to-tr, .bg-gradient-to-b { background-image: none !important; }
+        .from-pdp-green { background-color: var(--green); }
+        .from-amber-500 { background-color: var(--amber); }
+        .neon-glow { box-shadow: none; }
+        .shadow-lg, .shadow-xl, .shadow-2xl, .shadow-md { box-shadow: 0 1px 2px rgba(23,22,15,.06), 0 8px 24px -12px rgba(23,22,15,.18); }
+
+        .glass-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            transition: border-color .2s ease;
+        }
+        .glass-card:hover { border-color: #C2D0CB; }
+
+        .hero-mentor-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--amber);
+        }
+        .gold-badge { background: var(--lime); color: var(--ink) !important; }
+
+        /* Bo'lim kichik sarlavhasi */
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: .5rem;
+            font-size: 13px; font-weight: 500; color: var(--green-deep);
+        }
+        .eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+
+        section + section { border-top-color: var(--line) !important; }
+        input, select, textarea { color: var(--ink); }
+        input::placeholder, textarea::placeholder { color: #9AA7A9; }
+        input[type="range"] { accent-color: var(--green); }
+
+        #welcomeSurveyModal, #mentorProfileModal { background: rgba(4, 25, 30, .55) !important; }
+
+        #liveCodeEditor {
+            background: #04191E !important; color: #DDE8E5 !important; border-color: #04191E !important;
+            font-size: 12.5px; line-height: 1.6;
+        }
+
+                                                                /* Yashil tugmalarda matn to'q ko'k — logotipdagidek */
+        .bg-pdp-neon, .bg-pdp-green { color: var(--ink) !important; }
+        .text-pdp-neon { color: var(--green-deep) !important; }
+        .hover\:text-pdp-neon:hover { color: var(--green-deep) !important; }
+        /* Qorong'i bloklar (footer) */
+        .on-dark { background: var(--ink); color: #DDE8E5; }
+        .on-dark .text-white { color: #FFFFFF; }
+        .on-dark .text-slate-300 { color: #B9C8C5; }
+        .on-dark .text-slate-400 { color: #7F9599; }
+        .on-dark .border-slate-700 { border-color: #18333A; }
+        .on-dark a:hover { color: var(--lime) !important; }
+        .link-underline { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+        /* ---------- Ochilish ekrani ---------- */
+        #splash {
+            position: fixed; inset: 0; z-index: 200; background: var(--paper);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: transform .9s cubic-bezier(.76,0,.24,1), opacity .9s ease;
+        }
+        #splash.gone { transform: translateY(-100%); pointer-events: none; }
+        .splash-inner { text-align: center; padding: 24px; }
+        .splash-logo { position: relative; width: 132px; height: 132px; margin: 0 auto 28px; }
+        .splash-logo img { width: 100%; height: 100%; border-radius: 50%; opacity: 0; transform: scale(.7) rotate(-25deg);
+                           animation: logoIn .9s cubic-bezier(.2,.8,.2,1) .1s forwards; }
+        .splash-ring { position: absolute; inset: -12px; border-radius: 50%; border: 2px solid var(--green);
+                       border-right-color: transparent; border-bottom-color: transparent; opacity: 0;
+                       animation: ringIn .5s ease .6s forwards, spin 1.4s linear .6s infinite; }
+        .splash-title { font-size: clamp(2.2rem, 6vw, 3.6rem); color: var(--ink); line-height: 1; }
+        .splash-title span { display: inline-block; opacity: 0; transform: translateY(24px); animation: riseIn .7s cubic-bezier(.2,.7,.2,1) forwards; }
+        .splash-title span:nth-child(1) { animation-delay: .55s; }
+        .splash-title span:nth-child(2) { animation-delay: .7s; color: var(--green-deep); }
+        .splash-sub { margin-top: 16px; font-size: 15px; color: #5A6C70; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .splash-sub span, .splash-sub i { opacity: 0; animation: riseIn .5s ease forwards; font-style: normal; }
+        .splash-sub > :nth-child(1) { animation-delay: 1.0s; } .splash-sub > :nth-child(2) { animation-delay: 1.08s; }
+        .splash-sub > :nth-child(3) { animation-delay: 1.16s; } .splash-sub > :nth-child(4) { animation-delay: 1.24s; }
+        .splash-sub > :nth-child(5) { animation-delay: 1.32s; } .splash-sub > :nth-child(6) { animation-delay: 1.40s; }
+        .splash-sub > :nth-child(7) { animation-delay: 1.48s; }
+        .splash-tag { margin-top: 22px; font-family: 'Fraunces', Georgia, serif; font-size: 18px; color: var(--ink);
+                      opacity: 0; animation: riseIn .6s ease 1.65s forwards; }
+        .splash-tag { background: linear-gradient(var(--lime), var(--lime)) no-repeat left 88% / 0% 40%; display: inline-block; padding: 0 .15em; }
+        .splash-tag { animation: riseIn .6s ease 1.65s forwards, markerDraw .7s cubic-bezier(.6,0,.2,1) 2s forwards; }
+        .splash-bar { width: 180px; height: 2px; background: var(--line); margin: 30px auto 0; overflow: hidden; border-radius: 2px; }
+        .splash-bar span { display: block; height: 100%; width: 0; background: var(--green); animation: barFill 2.4s cubic-bezier(.4,0,.2,1) .2s forwards; }
+        @keyframes logoIn { to { opacity: 1; transform: none; } }
+        @keyframes ringIn { to { opacity: 1; } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes barFill { to { width: 100%; } }
+        body.splashing { overflow: hidden; }
+        /* sayt animatsiyalari ekran yopilguncha kutib turadi */
+        body.splashing .intro, body.splashing .marker { animation-play-state: paused; }
+
+        /* Haqiqiy rasmli ustoz kartasi: dumaloq portret */
+        .photo-slot { height: 196px; border-radius: 10px; overflow: hidden; background: #0d2a63; }
+        .photo-slot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+        .glass-card:hover .photo-slot img { transform: scale(1.04); }
+
+        /* ---------- AI yordamchi ---------- */
+        .ai-avatar { position: relative; width: 36px; height: 36px; }
+        .ai-avatar img { width: 100%; height: 100%; border-radius: 50%; }
+        .ai-online { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; background: var(--green); border: 2px solid #fff; }
+        .ai-badge { font-size: 10px; font-weight: 500; padding: 1px 6px; border-radius: 99px; background: var(--lime); color: var(--ink); }
+        .ai-fab { position: relative; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 18px; border-radius: 99px;
+                  background: var(--ink); color: #fff; box-shadow: 0 12px 30px -12px rgba(4,25,30,.6); font-size: 14px; }
+        .ai-fab i { color: var(--lime); font-size: 16px; }
+        .ai-fab:hover { transform: translateY(-2px); }
+        .ai-fab-pulse { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(29,181,16,.45); animation: fabPulse 2.4s ease-out infinite; pointer-events: none; }
+        @keyframes fabPulse { 0% { box-shadow: 0 0 0 0 rgba(29,181,16,.45); } 70% { box-shadow: 0 0 0 14px rgba(29,181,16,0); } 100% { box-shadow: 0 0 0 0 rgba(29,181,16,0); } }
+        .ai-fab.open .ai-fab-label { display: none; }
+        .ai-fab.open { padding: 0; width: 52px; justify-content: center; }
+        @media (max-width: 640px) { .ai-fab-label { display: none; } .ai-fab { padding: 0; width: 52px; justify-content: center; } }
+
+        .ai-msg { max-width: 86%; padding: 10px 13px; border-radius: 16px; animation: riseIn .3s cubic-bezier(.2,.7,.2,1); word-wrap: break-word; }
+        .ai-msg.bot { background: #EDF2F0; color: var(--ink); border-top-left-radius: 4px; }
+        .ai-msg.user { margin-left: auto; background: var(--ink); color: #fff; border-top-right-radius: 4px; width: fit-content; }
+        .ai-msg a, .ai-msg .ai-link { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+        .ai-msg b { font-weight: 600; }
+        .ai-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .ai-actions button { font-size: 12px; padding: 5px 10px; border-radius: 99px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+        .ai-actions button:hover { border-color: var(--green); }
+        .ai-typing { display: inline-flex; gap: 4px; padding: 12px 14px; background: #EDF2F0; border-radius: 16px; border-top-left-radius: 4px; }
+        .ai-typing span { width: 6px; height: 6px; border-radius: 50%; background: #839194; animation: typingDot 1.1s infinite ease-in-out; }
+        .ai-typing span:nth-child(2) { animation-delay: .15s; } .ai-typing span:nth-child(3) { animation-delay: .3s; }
+        @keyframes typingDot { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+        .ai-caret::after { content: "▍"; color: var(--green); animation: caretBlink .8s steps(1) infinite; margin-left: 1px; }
+        @keyframes caretBlink { 50% { opacity: 0; } }
+        .ai-suggest { scrollbar-width: none; } .ai-suggest::-webkit-scrollbar { display: none; }
+        .ai-suggest button { flex-shrink: 0; font-size: 12px; padding: 6px 11px; border-radius: 99px; background: #fff; border: 1px solid var(--line); color: #33484D; }
+        .ai-suggest button:hover { border-color: var(--green); color: var(--ink); }
+        .ai-flash { animation: aiFlash 1.6s ease; }
+        @keyframes aiFlash { 0%, 100% { box-shadow: none; } 25% { box-shadow: 0 0 0 4px var(--lime); } }
+
+        /* ---------- Animatsiyalar ---------- */
+        @keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        @keyframes markerDraw { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes softPop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+
+        .intro { opacity: 0; animation: riseIn .8s cubic-bezier(.2,.7,.2,1) forwards; }
+        .intro:nth-child(1) { animation-delay: .05s; }
+        h1.intro { animation-delay: .15s; }
+        p.intro { animation-delay: .3s; }
+        div.intro { animation-delay: .45s; }
+        .lg\:col-span-5.intro { animation-delay: .55s; }
+        .marquee.intro { animation-delay: .8s; }
+
+        .marker {
+            background: linear-gradient(var(--lime), var(--lime)) no-repeat left 88% / 0% 40%;
+            animation: markerDraw .9s cubic-bezier(.6,0,.2,1) 1s forwards;
+        }
+        @keyframes markerDraw { to { background-size: 100% 40%; } }
+
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+        .reveal.is-in { opacity: 1; transform: none; }
+        .reveal.reveal:not(.settled) { transition: opacity .7s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+
+        .glass-card, .hero-mentor-card { transition: border-color .25s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1), opacity .7s cubic-bezier(.2,.7,.2,1); }
+        .glass-card:hover, .hero-mentor-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(4,25,30,.35); }
+        .glass-card img, .hero-mentor-card img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+        .glass-card:hover img.object-cover, .hero-mentor-card:hover img.object-cover { transform: scale(1.04); }
+
+        button, a { transition-property: color, background-color, border-color, transform, box-shadow; transition-duration: .2s; }
+        button:active { transform: scale(.97); }
+
+        header.scrolled { box-shadow: 0 6px 24px -18px rgba(4,25,30,.5); }
+        a[href^="#pdp-"] img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+        a[href^="#pdp-"]:hover img { transform: rotate(-12deg) scale(1.08); }
+
+        .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0;
+                   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .marquee-track { display: flex; gap: 48px; width: max-content; animation: marquee 38s linear infinite; }
+        .marquee-track span { font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: var(--ink); white-space: nowrap; display: inline-flex; align-items: center; gap: 48px; }
+        .marquee-track span::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+
+        #bugGameArena button { animation: softPop .3s ease-out; }
+        #quizOptionsGrid button, #faqAccordionContainer > div, #campusFacilitiesList > div { opacity: 0; animation: riseIn .5s cubic-bezier(.2,.7,.2,1) forwards; }
+        #quizOptionsGrid button:nth-child(2), #campusFacilitiesList > div:nth-child(2) { animation-delay: .06s; }
+        #quizOptionsGrid button:nth-child(3), #campusFacilitiesList > div:nth-child(3) { animation-delay: .12s; }
+        #quizOptionsGrid button:nth-child(4), #campusFacilitiesList > div:nth-child(4) { animation-delay: .18s; }
+        #quizProgressBar { transition: width .5s cubic-bezier(.2,.7,.2,1) !important; }
+        #campusPreviewImg { transition: opacity .35s ease; }
+        .faq-open .fa-plus { transform: rotate(45deg); }
+        .fa-plus { transition: transform .3s ease; }
+        #welcomeSurveyModal.flex > div, #mentorProfileModal.flex > div { animation: riseIn .45s cubic-bezier(.2,.7,.2,1); }
+        #pdpToast:not(.hidden) { animation: riseIn .4s cubic-bezier(.2,.7,.2,1); }
+        #aiChatWindow.flex { animation: riseIn .35s cubic-bezier(.2,.7,.2,1); transform-origin: bottom right; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+            .intro, .reveal, #quizOptionsGrid button, #faqAccordionContainer > div, #campusFacilitiesList > div { opacity: 1 !important; transform: none !important; }
+            .marker { background-size: 100% 40% !important; }
+            .splash-logo img, .splash-title span, .splash-sub span, .splash-sub i, .splash-tag { opacity: 1 !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body class="splashing antialiased selection:bg-pdp-neon selection:text-slate-950">
+
+    <!-- Ochilish ekrani -->
+    <div id="splash" role="status" aria-label="PDP Ecosystem yuklanmoqda" onclick="hideSplash()">
+        <div class="splash-inner">
+            <div class="splash-logo">
+                <span class="splash-ring"></span>
+                <img src="image.png" alt="PDP Ecosystem">
+            </div>
+            <h1 class="splash-title"><span>PDP</span> <span>Ecosystem</span></h1>
+            <p class="splash-sub">
+                <span>Junior</span><i>·</i><span>School</span><i>·</i><span>University</span><i>·</i><span>Academy</span>
+            </p>
+            <p class="splash-tag">11 yoshdan katta dasturchigacha</p>
+            <div class="splash-bar"><span></span></div>
+        </div>
+    </div>
+
+    <!-- Ro'yxatdan o'tish oynasi -->
+    <div id="welcomeSurveyModal" class="fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card rounded-3xl max-w-xl w-full p-6 sm:p-8 relative my-auto">
+            <button onclick="closeSurveyModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center border border-slate-700">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <img src="image.png" alt="PDP" class="w-12 h-12 rounded-full">
+                <div>
+                    <span class="text-xs text-pdp-neon font-medium">Bepul sinov darsi</span>
+                    <h2 class="text-2xl text-white">Sizga qo'ng'iroq qilamiz</h2>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 mb-5">
+                Formani to'ldiring — qabul bo'limi bir ish kuni ichida bog'lanadi va sizga mos guruhni taklif qiladi.
+            </p>
+
+            <form id="pdpSurveyForm" onsubmit="submitWelcomeSurvey(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">Ism va Familiyangiz *</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3.5 top-3.5 text-slate-500 text-xs"></i>
+                            <input type="text" id="surveyName" required placeholder="Masalan: Sardor Aliyev" class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-pdp-neon focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">Telefon raqamingiz *</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-phone absolute left-3.5 top-3.5 text-slate-500 text-xs"></i>
+                            <input type="tel" id="surveyPhone" required placeholder="+998 90 123 45 67" class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-pdp-neon focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">Email manzilingiz *</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-slate-500 text-xs"></i>
+                            <input type="email" id="surveyEmail" required placeholder="student@pdp.uz" class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-pdp-neon focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">Yashash manzilingiz *</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-location-dot absolute left-3.5 top-3.5 text-slate-500 text-xs"></i>
+                            <select id="surveyAddress" required class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-pdp-neon focus:outline-none">
+                                <option value="Toshkent sh., Sergeli tumani">Toshkent sh., Sergeli tumani</option>
+                                <option value="Toshkent sh., Chilonzor tumani">Toshkent sh., Chilonzor tumani</option>
+                                <option value="Toshkent sh., Mirobod tumani">Toshkent sh., Mirobod tumani</option>
+                                <option value="Toshkent sh., boshqa tuman">Toshkent sh., boshqa tuman</option>
+                                <option value="Boshqa hudud (Online)">Boshqa viloyat (onlayn ta'lim)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">Qaysi muassasa qiziqtiradi?</label>
+                        <select id="surveyPillar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-pdp-neon focus:outline-none">
+                            <option value="PDP Academy">PDP Academy (noldan, Foundation)</option>
+                            <option value="PDP University">PDP University (bakalavriat)</option>
+                            <option value="PDP School">PDP School (1–11 sinf)</option>
+                            <option value="PDP Junior">PDP Junior (11–16 yosh)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">IT yo'nalishni tanlang</label>
+                        <select id="surveyDirection" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-pdp-neon focus:outline-none">
+                            <option value="Frontend">Frontend</option>
+                            <option value="Backend">Backend</option>
+                            <option value="Mobil dasturlash">Mobil dasturlash (Android)</option>
+                            <option value="Hali bilmayman">Hali bilmayman — maslahat kerak</option>
+                            <option value="Robototexnika">Robototexnika (Junior)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="submit" class="flex-1 py-3.5 rounded-xl bg-pdp-neon hover:bg-pdp-green text-slate-950 font-medium text-sm  transition shadow-lg">
+                        Yuborish
+                    </button>
+                    <button type="button" onclick="closeSurveyModal()" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700">
+                        Keyinroq
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST XABARNOMA -->
+    <div id="pdpToast" class="fixed bottom-24 right-5 z-[95] hidden max-w-sm glass-card rounded-2xl p-4 shadow-2xl">
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-pdp-green/20 text-pdp-neon flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <h4 id="toastTitle" class="text-sm font-extrabold text-white">Muvaffaqiyatli!</h4>
+                <p id="toastMessage" class="text-xs text-slate-300 mt-0.5">Ma'lumot saqlandi.</p>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-pdp-dark/90 backdrop-blur border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-2.5">
+                <img src="image.png" alt="PDP Ecosystem" class="w-9 h-9 rounded-full">
+                <span class="text-[15px] font-semibold tracking-tight text-white">PDP Ecosystem</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-7 text-sm text-slate-300">
+                <a href="#ecosystem" class="hover:text-white transition">Muassasalar</a>
+                <a href="#mentors" class="hover:text-white transition">Ustozlar</a>
+                <a href="#projects" class="hover:text-white transition">Loyihalar</a>
+                <a href="#campuses" class="hover:text-white transition">Filiallar</a>
+                <a href="#faq" class="hover:text-white transition">Savollar</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div id="userVIPBadge" class="hidden sm:flex items-center gap-1.5 text-xs text-slate-300">
+                    <i class="fa-regular fa-user"></i>
+                    <span id="userVIPName">Mehmon</span>
+                </div>
+                <a href="tel:+998900219383" class="hidden md:inline text-sm text-slate-300 hover:text-white">+998 90 021 93 83</a>
+                <button onclick="openSurveyModal()" class="px-4 py-2 rounded-xl bg-white text-slate-950 font-medium text-sm hover:bg-slate-200 transition">
+                    Sinov darsiga yozilish
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative pt-14 sm:pt-20 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+            <div class="lg:col-span-7">
+                <p class="eyebrow mb-6 intro">Toshkent · 2019-yildan davlat litsenziyasi bilan</p>
+                <h1 class="text-[2.6rem] sm:text-6xl lg:text-[4rem] text-white intro">
+                    11 yoshdan katta<br>
+                    dasturchigacha — <span class="marker whitespace-nowrap">bitta yo'l</span>.
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl mt-6 intro">
+                    PDP Ecosystem to'rt yo'nalishni birlashtiradi: o'smirlar uchun Junior, xususiy School, Pearson BTEC dasturi asosidagi University va noldan o'rgatadigan Academy. O'quvchi bir bosqichdan keyingisiga o'tib boradi.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-5 mt-8 intro">
+                    <button onclick="openSurveyModal()" class="px-6 py-3.5 rounded-xl bg-pdp-neon text-slate-950 font-medium text-[15px] hover:bg-pdp-green transition">
+                        Bepul sinov darsi
+                    </button>
+                    <a href="#quiz" class="text-[15px] text-white link-underline hover:text-pdp-neon">Qaysi muassasa mos? 2 daqiqalik test →</a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 intro">
+                <dl class="grid grid-cols-2 border-t border-l border-slate-700">
+                    <div class="p-5 border-r border-b border-slate-700">
+                        <dt class="text-xs text-slate-400">Davlat litsenziyasi</dt>
+                        <dd class="text-3xl font-display text-white mt-1">2019</dd>
+                    </div>
+                    <div class="p-5 border-r border-b border-slate-700">
+                        <dt class="text-xs text-slate-400">Foundation kursi</dt>
+                        <dd class="text-3xl font-display text-white mt-1">2,5 oy</dd>
+                    </div>
+                    <div class="p-5 border-r border-b border-slate-700">
+                        <dt class="text-xs text-slate-400">Asosiy dastur</dt>
+                        <dd class="text-3xl font-display text-white mt-1">9–10 oy</dd>
+                    </div>
+                    <div class="p-5 border-r border-b border-slate-700">
+                        <dt class="text-xs text-slate-400">University dasturi</dt>
+                        <dd class="text-3xl font-display text-white mt-1">BTEC</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <!-- To'rt muassasa: tezkor havolalar -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-slate-700 border border-slate-700 rounded-2xl overflow-hidden intro">
+                <a href="#pdp-junior" class="bg-slate-950 hover:bg-slate-900 transition p-5 flex items-center gap-3.5">
+                    <img src="image copy.png" alt="PDP Junior" class="w-11 h-11 rounded-full">
+                    <span><span class="block text-sm font-semibold text-white">Junior</span><span class="block text-xs text-slate-400">11–16 yosh</span></span>
+                </a>
+                <a href="#pdp-school" class="bg-slate-950 hover:bg-slate-900 transition p-5 flex items-center gap-3.5">
+                    <img src="image copy 3.png" alt="PDP School" class="w-11 h-11 rounded-full">
+                    <span><span class="block text-sm font-semibold text-white">School</span><span class="block text-xs text-slate-400">Xususiy maktab</span></span>
+                </a>
+                <a href="#pdp-university" class="bg-slate-950 hover:bg-slate-900 transition p-5 flex items-center gap-3.5">
+                    <img src="image copy 4.png" alt="PDP University" class="w-11 h-11 rounded-full">
+                    <span><span class="block text-sm font-semibold text-white">University</span><span class="block text-xs text-slate-400">Bakalavriat · BTEC</span></span>
+                </a>
+                <a href="#pdp-academy" class="bg-slate-950 hover:bg-slate-900 transition p-5 flex items-center gap-3.5">
+                    <img src="image copy 5.png" alt="PDP Academy" class="w-11 h-11 rounded-full">
+                    <span><span class="block text-sm font-semibold text-white">Academy</span><span class="block text-xs text-slate-400">Noldan · Foundation</span></span>
+                </a>
+            </div>
+        </div>
+        <div class="marquee mt-14 intro" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Frontend</span><span>Backend</span><span>Python</span><span>Android</span><span>Mobil dasturlash</span><span>Robototexnika</span><span>Algoritmlar</span><span>Ingliz tili</span><span>Matematika</span>
+                <span>Frontend</span><span>Backend</span><span>Python</span><span>Android</span><span>Mobil dasturlash</span><span>Robototexnika</span><span>Algoritmlar</span><span>Ingliz tili</span><span>Matematika</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecosystem" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+            <div class="max-w-3xl">
+                <p class="eyebrow">Muassasalar</p>
+                <h2 class="text-3xl sm:text-5xl text-white mt-3">Har yoshga — o'z maktabi</h2>
+                <p class="text-slate-400 mt-3">Dastur va jadval muassasaga qarab farq qiladi. Quyida asosiy ma'lumotlar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div id="pdp-academy" class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-5">
+                            <div class="flex items-center gap-3.5">
+                                <img id="" src="image copy 5.png" alt="PDP Academy Logo" class="w-14 h-14 rounded-full">
+                                <div>
+                                    <span class="text-xs text-slate-400">Noldan o'rgatadigan IT o'quv markazi</span>
+                                    <h3 class="text-2xl font-display text-white">PDP Academy</h3>
+                                </div>
+                            </div>
+                            <span class="text-sm text-slate-300 whitespace-nowrap">2,5 + 9–10 oy</span>
+                        </div>
+                        <p class="text-sm text-slate-300 mb-5">
+                            Dasturlashni bilmaganlar uchun. Avval 2,5 oylik Foundation — dasturlash asoslari, so'ng imtihon va 9–10 oylik asosiy dastur. Ta'lim oflayn va onlayn formatda.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">Foundation</span>
+                                <span class="text-[11px] text-slate-400">2,5 oy · dasturlash asoslari</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">Imtihon</span>
+                                <span class="text-[11px] text-slate-400">asosiy bosqichga o'tish</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">Asosiy dastur</span>
+                                <span class="text-[11px] text-slate-400">9–10 oy · Frontend, Backend, mobil</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800">
+                        <button onclick="openSurveyModal('PDP Academy')" class="px-5 py-2.5 rounded-xl border border-slate-600 text-white font-medium text-sm hover:bg-white hover:text-slate-950 transition">
+                            Academy'ga yozilish →
+                        </button>
+                    </div>
+                </div>
+                <div id="pdp-university" class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-5">
+                            <div class="flex items-center gap-3.5">
+                                <img id="" src="image copy 4.png" alt="PDP University Logo" class="w-14 h-14 rounded-full">
+                                <div>
+                                    <span class="text-xs text-slate-400">Xalqaro IT universitet · BTEC UK</span>
+                                    <h3 class="text-2xl font-display text-white">PDP University</h3>
+                                </div>
+                            </div>
+                            <span class="text-sm text-slate-300 whitespace-nowrap">Bakalavriat</span>
+                        </div>
+                        <p class="text-sm text-slate-300 mb-5">
+                            Xususiy IT universiteti. O'quv dasturi Buyuk Britaniyaning Pearson BTEC tizimiga asoslangan. Kampus: Toshkent, Sergeli tumani, Yangi Sergeli yo'li, 12. Sayt: university.pdp.uz
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">Software Eng.</span>
+                                <span class="text-[11px] text-slate-400">Cloud, Highload, DevOps</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">AI & Data Science</span>
+                                <span class="text-[11px] text-slate-400">ML, Deep Learning, NLP</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">Cyber Security</span>
+                                <span class="text-[11px] text-slate-400">Pentest, SOC, FinTech</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800">
+                        <button onclick="openSurveyModal('PDP University')" class="px-5 py-2.5 rounded-xl border border-slate-600 text-white font-medium text-sm hover:bg-white hover:text-slate-950 transition">
+                            University qabul →
+                        </button>
+                    </div>
+                </div>
+                <div id="pdp-school" class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-5">
+                            <div class="flex items-center gap-3.5">
+                                <img id="" src="image copy 3.png" alt="PDP School Logo" class="w-14 h-14 rounded-full">
+                                <div>
+                                    <span class="text-xs text-slate-400">1–11 sinf · xususiy IT maktab</span>
+                                    <h3 class="text-2xl font-display text-white">PDP School</h3>
+                                </div>
+                            </div>
+                            <span class="text-sm text-slate-300 whitespace-nowrap">1–11 sinf</span>
+                        </div>
+                        <p class="text-sm text-slate-300 mb-5">
+                            Xususiy umumta'lim maktabi: oddiy maktab dasturiga qo'shimcha ravishda IT, matematika va ingliz tiliga ko'proq e'tibor beriladi.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">1–4 Sinflar</span>
+                                <span class="text-[11px] text-slate-400">Mantiq, Scratch, English</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">5–8 Sinflar</span>
+                                <span class="text-[11px] text-slate-400">Python, Web, Arduino</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">9–11 Sinflar</span>
+                                <span class="text-[11px] text-slate-400">Dasturlash, ingliz tili</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800">
+                        <button onclick="openSurveyModal('PDP School')" class="px-5 py-2.5 rounded-xl border border-slate-600 text-white font-medium text-sm hover:bg-white hover:text-slate-950 transition">
+                            Maktabga yozilish →
+                        </button>
+                    </div>
+                </div>
+                <div id="pdp-junior" class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-5">
+                            <div class="flex items-center gap-3.5">
+                                <img id="" src="image copy.png" alt="PDP Junior Logo" class="w-14 h-14 rounded-full">
+                                <div>
+                                    <span class="text-xs text-slate-400">11–16 yosh · IT va robototexnika</span>
+                                    <h3 class="text-2xl font-display text-white">PDP Junior</h3>
+                                </div>
+                            </div>
+                            <span class="text-sm text-slate-300 whitespace-nowrap">Haftada 3 kun</span>
+                        </div>
+                        <p class="text-sm text-slate-300 mb-5">
+                            11 yoshdan boshlab o'smirlar uchun dasturlash va robototexnika. Darslar maktabdan bo'sh vaqtga moslab qo'yiladi.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">Python asoslari</span>
+                                <span class="text-[11px] text-slate-400">11–13 yosh · mantiq va kod</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">Web va o'yinlar</span>
+                                <span class="text-[11px] text-slate-400">13–16 yosh · HTML, JS</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                                <span class="text-sm font-semibold text-white block">Robototexnika</span>
+                                <span class="text-[11px] text-slate-400">11–16 yosh · Arduino</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800">
+                        <button onclick="openSurveyModal('PDP Junior')" class="px-5 py-2.5 rounded-xl border border-slate-600 text-white font-medium text-sm hover:bg-white hover:text-slate-950 transition">
+                            Junior sinov darsi →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="hero-mentors" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <p class="eyebrow reveal">Oy ustozlari</p>
+                    <h2 class="text-3xl sm:text-5xl text-white mt-3">Oy ustoziga ovoz bering</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl">
+                        Har bir yo'nalishdan bitta ustoz. Ovozlar shu sahifada sanaladi.
+                    </p>
+                </div>
+                <div class="md:text-right">
+                    <div>
+                        <span class="text-xs text-slate-400 block">Jami ovozlar</span>
+                        <span id="totalHeroVotesCount" class="text-3xl font-display text-white">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 ta Oy Qahramoni Kartochkalari -->
+            <div id="heroMentorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+            <!-- Jonli Reyting Shkalasi -->
+            <div class="glass-card rounded-3xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                        Reyting
+                    </h3>
+                    <span id="heroLeaderStatus" class="text-xs font-mono text-slate-300"></span>
+                </div>
+                <div id="heroVotesBars" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+    </section>
+    <section id="mentors" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <p class="eyebrow">Ustozlar</p>
+                    <h2 class="text-3xl sm:text-5xl text-white mt-3">Dars beradiganlar</h2>
+                    <p class="text-slate-400 mt-2">Profilni oching va o'zingizga yoqqan ustoz guruhiga yoziling.</p>
+                </div>
+
+                <!-- Filtr tugmalari -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterMentors('all', this)" class="mentor-tab px-4 py-2 rounded-xl text-xs bg-white text-slate-950 font-medium transition">Barchasi</button>
+                    <button onclick="filterMentors('hero', this)" class="mentor-tab px-4 py-2 rounded-xl text-xs bg-slate-900 text-slate-300 border border-slate-800 font-medium transition">Oy ustozlari</button>
+                    <button onclick="filterMentors('frontend', this)" class="mentor-tab px-4 py-2 rounded-xl text-xs bg-slate-900 text-slate-300 border border-slate-800 font-medium transition">Frontend</button>
+                    <button onclick="filterMentors('backend', this)" class="mentor-tab px-4 py-2 rounded-xl text-xs bg-slate-900 text-slate-300 border border-slate-800 font-medium transition">Backend</button>
+                    <button onclick="filterMentors('mobile_ai', this)" class="mentor-tab px-4 py-2 rounded-xl text-xs bg-slate-900 text-slate-300 border border-slate-800 font-medium transition">Mobile & AI</button>
+                    <button onclick="filterMentors('junior_school', this)" class="mentor-tab px-4 py-2 rounded-xl text-xs bg-slate-900 text-slate-300 border border-slate-800 font-medium transition">School & Junior</button>
+                </div>
+            </div>
+
+            <div id="mentorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 7.5 YANGI (3-VERSIYA): TALABALAR YARATGAN LOYIHALAR GALEREYASI & BITIRUVCHILAR MAOSH GRAFIGI -->
+    <section id="projects" class="py-20 border-t border-slate-800 bg-slate-950/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <p class="eyebrow">Loyiha namunalari</p>
+                    <h2 class="text-3xl sm:text-5xl text-white mt-3">Kurs davomida nima qilinadi</h2>
+                    <p class="text-slate-400 mt-2">Har bir yo'nalishda qilinadigan amaliy loyihalarga misollar.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProjects('all', this)" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-950">Barchasi</button>
+                    <button onclick="filterProjects('Academy', this)" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">Academy</button>
+                    <button onclick="filterProjects('University', this)" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">University</button>
+                    <button onclick="filterProjects('School', this)" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">School</button>
+                    <button onclick="filterProjects('Junior', this)" class="proj-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">Junior</button>
+                </div>
+            </div>
+
+            <div id="studentProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Bitiruvchilar Maosh O'sish Dinamikasi -->
+        </div>
+        </div>
+    </section>
+
+    <!-- 7.8 YANGI (3-VERSIYA): HACKATHON VA IT MUSOBAQALAR TAQVIMI -->
+    <section id="bug-hunter" class="py-20 border-t border-slate-800 bg-slate-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Chap: PDP Bug Hunter O'yini -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <p class="eyebrow">Tanaffus uchun</p>
+                        <span class="text-xs text-slate-400">30 soniya</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-2">Bug Hunter</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mb-4">
+                        30 soniya ichida chiqqan xatolarni bosing: oddiy bug — 15 ball, yashil chaqmoq — 30 ball. Rekordingizni yangilashga harakat qiling.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-3 mb-4">
+                        <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+                            <span class="text-xs text-slate-400 block">Ball</span>
+                            <span id="bugGameScore" class="text-2xl font-black text-pdp-neon">0</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+                            <span class="text-xs text-slate-400 block">Vaqt</span>
+                            <span id="bugGameTime" class="text-2xl font-black text-white">30s</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+                            <span class="text-xs text-slate-400 block">Rekord</span>
+                            <span id="bugGameBest" class="text-2xl font-black text-white">0</span>
+                        </div>
+                    </div>
+
+                    <!-- O'yin maydoni -->
+                    <div id="bugGameArena" class="relative w-full h-64 rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center select-none">
+                        <div id="bugGameOverlay" class="text-center p-4">
+                            
+                            <button onclick="startBugHunterGame()" class="px-6 py-3 rounded-xl bg-white text-slate-950 font-medium text-sm hover:bg-slate-200 transition">
+                                Boshlash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- O'ng: Jonli Kod Muharriri (Live Sandbox) -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <p class="eyebrow">Kod muharriri</p>
+                        <div class="flex gap-1.5">
+                            <button onclick="loadCodeSample('card')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-mono text-slate-300 border border-slate-700">Karta</button>
+                            <button onclick="loadCodeSample('game')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-mono text-slate-300 border border-slate-700">O'yin</button>
+                            <button onclick="loadCodeSample('salary')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-mono text-slate-300 border border-slate-700">Kalkulyator</button>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-4">HTML yozing — natija pastda</h3>
+                    <textarea id="liveCodeEditor" oninput="runLiveCode()" class="w-full h-36 p-3.5 rounded-2xl bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-300 focus:border-pdp-neon focus:outline-none mb-4"></textarea>
+                    <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 h-44">
+                        <iframe id="liveCodeOutput" title="PDP Live Code Result" class="w-full h-full border-0"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="quiz" class="py-20 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-10">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                    <div>
+                        <p class="eyebrow">Test · 8 savol</p>
+                        <h2 class="text-3xl sm:text-4xl text-white mt-2">Qaysi muassasa sizga mos?</h2>
+                    </div>
+                    <span id="quizStepCounter" class="text-sm text-slate-400">1 / 8</span>
+                </div>
+
+                <div class="w-full h-1 bg-slate-900 rounded-full overflow-hidden mb-8">
+                    <div id="quizProgressBar" class="h-full bg-pdp-neon transition-all duration-300" style="width: 25%"></div>
+                </div>
+
+                <div id="quizQuestionBox">
+                    <h3 id="quizQuestionText" class="text-lg sm:text-xl font-extrabold text-white mb-5"></h3>
+                    <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                </div>
+
+                <div id="quizResultBox" class="hidden text-center space-y-4 py-4">
+                    
+                    <h3 id="quizResultTitle" class="text-3xl font-display text-white"></h3>
+                    <p id="quizResultDesc" class="text-sm text-slate-300 max-w-xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="openSurveyModal()" class="px-6 py-3 rounded-xl bg-pdp-neon text-slate-950 font-medium text-sm">
+                            Shu yo'nalishga ro'yxatdan o'tish
+                        </button>
+                        <button onclick="restartQuiz()" class="px-5 py-3 rounded-xl text-slate-300 font-medium text-sm link-underline">
+                            Qaytadan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="campuses" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <p class="eyebrow">Manzillar</p>
+                    <h2 class="text-3xl sm:text-5xl text-white mt-3">Bizga keling</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="selectCampus(0, this)" class="campus-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-950">Sergeli</button>
+                    <button onclick="selectCampus(1, this)" class="campus-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">Chilonzor</button>
+                    <button onclick="selectCampus(2, this)" class="campus-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">Mirobod</button>
+                    <button onclick="selectCampus(3, this)" class="campus-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800">Onlayn</button>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5">
+                    <img id="campusPreviewImg" src="" alt="PDP filiali" class="w-full h-64 object-cover rounded-2xl">
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <span id="campusCoordsBadge" class="text-xs text-slate-400"></span>
+                    <h3 id="campusNameTitle" class="text-2xl font-black text-white"></h3>
+                    <p id="campusAddressText" class="text-sm text-slate-300"></p>
+                    <div id="campusFacilitiesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="faq" class="py-20 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+            <div>
+                <p class="eyebrow">Savol-javob</p>
+                <h2 class="text-3xl sm:text-5xl text-white mt-3">Ko'p so'raladigan savollar</h2>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-between">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-500 text-xs"></i>
+                    <input type="text" id="faqSearchInput" oninput="renderFaqs()" placeholder="Savolingizni yozing (masalan: Junior, diplom, grant)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-pdp-neon focus:outline-none">
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="filterFaqsByCategory('all', this)" class="faq-cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-950">Barchasi</button>
+                    <button onclick="filterFaqsByCategory('academy', this)" class="faq-cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700">Academy</button>
+                    <button onclick="filterFaqsByCategory('university', this)" class="faq-cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700">University</button>
+                    <button onclick="filterFaqsByCategory('school', this)" class="faq-cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700">School</button>
+                    <button onclick="filterFaqsByCategory('junior', this)" class="faq-cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700">Junior</button>
+                </div>
+            </div>
+
+            <div id="faqAccordionContainer" class="border-t border-slate-700"></div>
+        </div>
+    </section>
+
+    <!-- USTOZ PROFILI MODAL OYNASI -->
+    <div id="mentorProfileModal" class="fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-pdp-neon/40 relative">
+            <button onclick="closeMentorModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center border border-slate-700">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="mentorModalBody"></div>
+        </div>
+    </div>
+
+    <!-- AI yordamchi -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <div id="aiChatWindow" class="hidden flex-col w-[calc(100vw-2.5rem)] sm:w-96 h-[520px] max-h-[calc(100vh-7rem)] glass-card rounded-3xl shadow-2xl overflow-hidden mb-3">
+            <div class="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+                <div class="flex items-center gap-3">
+                    <div class="ai-avatar"><img src="image.png" alt=""><span class="ai-online"></span></div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-white flex items-center gap-1.5">PDP AI <span class="ai-badge">beta</span></h4>
+                        <span id="aiStatus" class="text-xs text-slate-400">Onlayn · savol bering</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button onclick="resetAiChat()" title="Yangi suhbat" class="w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900"><i class="fa-solid fa-rotate-left text-xs"></i></button>
+                    <button onclick="toggleAiChat()" title="Yopish" class="w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div id="aiChatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-[13px] leading-relaxed"></div>
+            <div id="aiSuggest" class="px-3 py-2 flex gap-1.5 overflow-x-auto border-t border-slate-800 ai-suggest"></div>
+            <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-slate-800 flex gap-2 bg-slate-950">
+                <input type="text" id="aiChatInput" autocomplete="off" maxlength="300" placeholder="Masalan: Junior'ga necha yoshdan olinadi?" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-pdp-neon focus:outline-none">
+                <button type="submit" class="w-11 rounded-xl bg-pdp-neon hover:bg-pdp-green text-sm" aria-label="Yuborish">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </form>
+        </div>
+
+        <button id="aiFab" onclick="toggleAiChat()" class="ai-fab" aria-label="PDP AI yordamchi">
+            <span class="ai-fab-pulse"></span>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span class="ai-fab-label">AI yordamchi</span>
+        </button>
+    </div>
+
+    <footer class="pt-16 pb-10 on-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-10">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-2.5">
+                    <img src="image.png" alt="PDP Ecosystem" class="w-10 h-10 rounded-full">
+                    <span class="font-semibold text-white">PDP Ecosystem</span>
+                </div>
+                <p class="text-sm text-slate-400 mt-4 max-w-sm">Junior, School, University va Academy — bolalikdan kasbgacha IT ta'lim.</p>
+            </div>
+            <div class="md:col-span-3 text-sm space-y-2">
+                <p class="text-slate-400">Qabul bo'limi</p>
+                <a href="tel:+998900219383" class="block text-white">+998 90 021 93 83</a>
+                <p class="text-slate-300">Toshkent, Sergeli tumani</p>
+            </div>
+            <div class="md:col-span-4 text-sm grid grid-cols-2 gap-2">
+                <a href="#ecosystem" class="text-slate-300 hover:text-white">Muassasalar</a>
+                <a href="#mentors" class="text-slate-300 hover:text-white">Ustozlar</a>
+                <a href="#campuses" class="text-slate-300 hover:text-white">Filiallar</a>
+                <a href="#faq" class="text-slate-300 hover:text-white">Savollar</a>
+                <a href="#bug-hunter" class="text-slate-300 hover:text-white">Bug Hunter</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-slate-700 text-xs text-slate-400">© 2026 PDP Ecosystem</div>
+    </footer>
+
+    
+    <script>
+
+        // 0. web audio api ovoz effektlari generatori
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function playSfx(type = 'click') {
+            if (!audioEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'vote' || type === 'win') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.18);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                } else if (type === 'bug') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(660, now);
+                    osc.frequency.exponentialRampToValueAtTime(990, now + 0.09);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                }
+            } catch (err) {
+                // Audio context blocklangan holatda xatolik bermasligi uchun
+            }
+        }
+
+        function toggleAudioSystem() {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('soundToggleIcon');
+            const txt = document.getElementById('soundToggleText');
+            if (icon) icon.className = audioEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-500';
+            if (txt) txt.textContent = audioEnabled ? 'SFX ON' : 'SFX OFF';
+            if (audioEnabled) playSfx('vote');
+        }
+
+        // 1. svg logotip va avatar generatorlari
+        function makeAvatarSvg(fullName, c1, c2, isHero = false) {
+            const parts = fullName.replace('Prof. ', '').split(' ');
+            const initials = ((parts[0] ? parts[0][0] : 'P') + (parts[1] ? parts[1][0] : 'D')).toUpperCase();
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220">
+                <rect width="300" height="220" fill="#EDF2F0"/>
+                <rect width="300" height="220" fill="${isHero ? '#C6F432' : '#1DB510'}" fill-opacity="${isHero ? 0.45 : 0.12}"/>
+                <text x="150" y="132" font-family="Georgia, serif" font-size="56" fill="#04191E" text-anchor="middle">${initials}</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function makeCampusGraphicSvg(accent, code, title) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+                <rect width="600" height="360" fill="#EDF2F0"/>
+                <rect x="0" y="300" width="600" height="60" fill="${accent}" fill-opacity="0.12"/>
+                <g stroke="#D3DCDA" stroke-width="1">
+                    <line x1="0" y1="90" x2="600" y2="90"/><line x1="0" y1="180" x2="600" y2="180"/><line x1="0" y1="270" x2="600" y2="270"/>
+                    <line x1="150" y1="0" x2="150" y2="360"/><line x1="300" y1="0" x2="300" y2="360"/><line x1="450" y1="0" x2="450" y2="360"/>
+                </g>
+                <circle cx="330" cy="150" r="10" fill="${accent}"/>
+                <circle cx="330" cy="150" r="26" fill="none" stroke="${accent}" stroke-opacity="0.4" stroke-width="2"/>
+                <text x="40" y="335" font-family="Georgia, serif" font-size="24" fill="#04191E">${title}</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+
+        // 2. kirish preloader animatsiyasi va so'rovnoma modali
+        function openSurveyModal(defaultPillar = null) {
+            const modal = document.getElementById('welcomeSurveyModal');
+            const pillarSel = document.getElementById('surveyPillar');
+            if (defaultPillar && pillarSel) {
+                pillarSel.value = defaultPillar;
+            }
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeSurveyModal() {
+            const modal = document.getElementById('welcomeSurveyModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function submitWelcomeSurvey(e) {
+            e.preventDefault();
+            const name = document.getElementById('surveyName').value.trim();
+            const phone = document.getElementById('surveyPhone').value.trim();
+            const email = document.getElementById('surveyEmail').value.trim();
+            const address = document.getElementById('surveyAddress').value;
+            const pillar = document.getElementById('surveyPillar').value;
+
+            const badge = document.getElementById('userVIPBadge');
+            const badgeName = document.getElementById('userVIPName');
+            if (badge && badgeName) {
+                badgeName.textContent = name;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            }
+
+            closeSurveyModal();
+            showToast(
+                `Rahmat, ${name}`,
+                `${pillar} bo'yicha arizangiz qabul qilindi. ${phone} raqamiga qo'ng'iroq qilamiz.`
+            );
+        }
+
+        function showToast(title, msg) {
+            const toast = document.getElementById('pdpToast');
+            const tEl = document.getElementById('toastTitle');
+            const mEl = document.getElementById('toastMessage');
+            if (!toast) return;
+            if (tEl) tEl.textContent = title;
+            if (mEl) mEl.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4500);
+        }
+
+        // 3. oy qahramonlari va 12 ta ustozlar bazasi
+        const mentorsList = [
+            {
+                id: 21,
+                name: "Zohid Tojiyev",
+                role: "PDP Junior o'qituvchisi",
+                pillar: "PDP Junior",
+                category: "junior_school",
+                exp: "",
+                isHero: false,
+                votes: 0,
+                stack: [],
+                bio: "PDP Junior o'qituvchisi. 11–16 yoshdagi o'quvchilarga dasturlash asoslarini o'rgatadi.",
+                avatar: "zohid-tojiyev.jpg"
+            },
+            {
+                id: 1,
+                name: "Xurshidbek Alimov",
+                role: "Tech Lead Frontend Architect",
+                pillar: "PDP Academy",
+                category: "frontend",
+                exp: "8+ yil",
+                isHero: true,
+                votes: 0,
+                stack: ["React 19", "Next.js", "TypeScript", "Micro-Frontends"],
+                bio: "Xalqaro e-commerce va banking loyihalari arxitektori. 1400 dan ziyod yoshlarni Frontend bo'yicha IT kompaniyalarga tayyorlagan.",
+                avatar: makeAvatarSvg("Xurshidbek Alimov", "#00B533", "#052E16", true)
+            },
+            {
+                id: 2,
+                name: "Prof. Boburmirzo Yoqubov",
+                role: "Head of AI & Cloud Engineering",
+                pillar: "PDP University",
+                category: "mobile_ai",
+                exp: "11+ yil",
+                isHero: true,
+                votes: 0,
+                stack: ["PyTorch", "LLM Fine-Tuning", "AWS Cloud", "MLOps"],
+                bio: "Sun'iy intellekt va katta ma'lumotlar bo'yicha PhD doktor. Talabalarni 2-kursdan global R&D loyihalarga olib kirgan.",
+                avatar: makeAvatarSvg("Boburmirzo Yoqubov", "#0284C7", "#082F49", true)
+            },
+            {
+                id: 3,
+                name: "Nargiza Mahmudova",
+                role: "STEM & Olympiad Lead Mentor",
+                pillar: "PDP School",
+                category: "junior_school",
+                exp: "9+ yil",
+                isHero: true,
+                votes: 0,
+                stack: ["Python", "Algoritmlar", "SAT Math", "Olimpiada"],
+                bio: "Maktab o'quvchilarini respublika va xalqaro informatika olimpiadalariga hamda TOP xorijiy universitet grantlariga tayyorlovchi ustoz.",
+                avatar: makeAvatarSvg("Nargiza Mahmudova", "#D97706", "#451A03", true)
+            },
+            {
+                id: 4,
+                name: "Asadbek Rahmonov",
+                role: "Lead Roblox 3D & Robotics Mentor",
+                pillar: "PDP Junior",
+                category: "junior_school",
+                exp: "6+ yil",
+                isHero: true,
+                votes: 0,
+                stack: ["Roblox Lua", "Scratch", "Arduino C++", "3D GameDev"],
+                bio: "11–16 yoshdagi o'smirlarga murakkab kodlash va robototexnikani o'yin orqali qiziqarli tarzda o'rgatuvchi chempion ustoz.",
+                avatar: makeAvatarSvg("Asadbek Rahmonov", "#9333EA", "#3B0764", true)
+            },
+            {
+                id: 5,
+                name: "Javohir Tursunov",
+                role: "Senior Java & Microservices Lead",
+                pillar: "PDP Academy",
+                category: "backend",
+                exp: "7+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Java 21", "Spring Boot", "Kafka", "PostgreSQL"],
+                bio: "Yuqori yuklamali bank tizimlari va mikroservislar bo'yicha mutaxassis.",
+                avatar: makeAvatarSvg("Javohir Tursunov", "#059669", "#064E3B", false)
+            },
+            {
+                id: 6,
+                name: "Sardorbek Karimov",
+                role: "Senior Python & FastAPI Architect",
+                pillar: "PDP Academy",
+                category: "backend",
+                exp: "6+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Python", "Django", "FastAPI", "Docker"],
+                bio: "Python backend va asinxron mikroservislar bo'yicha amaliyotchi mentor.",
+                avatar: makeAvatarSvg("Sardorbek Karimov", "#2563EB", "#1E3A8A", false)
+            },
+            {
+                id: 7,
+                name: "Malika Rustamova",
+                role: "Senior UI/UX & Frontend Engineer",
+                pillar: "PDP Academy",
+                category: "frontend",
+                exp: "5+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["React", "Tailwind CSS", "Three.js", "Figma"],
+                bio: "Zamonaviy interaktiv interfeyslar va dizayn-tizimlar yaratish bo'yicha ustoz.",
+                avatar: makeAvatarSvg("Malika Rustamova", "#DB2777", "#831843", false)
+            },
+            {
+                id: 8,
+                name: "Ulug'bek Qodirov",
+                role: "Senior Flutter Mobile Lead",
+                pillar: "PDP Academy",
+                category: "mobile_ai",
+                exp: "6+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Flutter", "Dart", "Bloc", "Firebase"],
+                bio: "iOS va Android uchun millionlab foydalanuvchili mobil ilovalar muallifi.",
+                avatar: makeAvatarSvg("Ulugbek Qodirov", "#0891B2", "#164E63", false)
+            },
+            {
+                id: 9,
+                name: "Temurmalik Xoliqov",
+                role: "Cyber Security & Red Team Lead",
+                pillar: "PDP University",
+                category: "backend",
+                exp: "8+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Pentesting", "Linux", "SOC", "Network Security"],
+                bio: "Bank va davlat tizimlari kiberxavfsizligi bo'yicha sertifikatlangan ekspert.",
+                avatar: makeAvatarSvg("Temurmalik Xoliqov", "#4F46E5", "#312E81", false)
+            },
+            {
+                id: 10,
+                name: "Shahnoza Nazarova",
+                role: "PDP Junior Scratch & Kids Python",
+                pillar: "PDP Junior",
+                category: "junior_school",
+                exp: "5+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Scratch 3.0", "Python Kids", "Pygame", "AI Kids"],
+                bio: "Boshlang'ich yoshdagi bolalarda dasturlashga mehr uyg'otuvchi tajribali pedagog.",
+                avatar: makeAvatarSvg("Shahnoza Nazarova", "#7C3AED", "#4C1D95", false)
+            },
+            {
+                id: 11,
+                name: "Otabek Mirzayev",
+                role: "DevOps & Cloud Infrastructure Lead",
+                pillar: "PDP University",
+                category: "backend",
+                exp: "7+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Kubernetes", "Docker", "Terraform", "Linux"],
+                bio: "Bulutli arxitektura va avtomatlashtirilgan server infratuzilmasi ustozi.",
+                avatar: makeAvatarSvg("Otabek Mirzayev", "#0D9488", "#134E4A", false)
+            },
+            {
+                id: 12,
+                name: "Diyorbek Sobirov",
+                role: "Vue/React & Web Animations Mentor",
+                pillar: "PDP School",
+                category: "frontend",
+                exp: "5+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["JavaScript", "React", "Node.js", "Tailwind"],
+                bio: "9–11 sinf o'quvchilarini maktab davridayoq Junior Full-Stack darajasiga olib chiquvchi mentor.",
+                avatar: makeAvatarSvg("Diyorbek Sobirov", "#EA580C", "#7C2D12", false)
+            },
+            {
+                id: 13,
+                name: "Azizbek Rahimov",
+                role: "Senior Golang & Highload Engineer",
+                pillar: "PDP Academy",
+                category: "backend",
+                exp: "7+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Golang", "gRPC", "Redis", "PostgreSQL"],
+                bio: "Sekundiga 50,000+ tranzaksiyani qayta ishlovchi yuqori tezlikdagi Golang tizimlari arxitektori.",
+                avatar: makeAvatarSvg("Azizbek Rahimov", "#0284C7", "#1E3A8A", false)
+            },
+            {
+                id: 14,
+                name: "Dilnoza Saidova",
+                role: "Data Analytics & BI Lead Mentor",
+                pillar: "PDP University",
+                category: "mobile_ai",
+                exp: "6+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Python Pandas", "SQL", "PowerBI", "Tableau"],
+                bio: "Yirik kompaniyalar uchun biznes-tahlil va sun'iy intellekt prognozlash modellarini yaratish ustozi.",
+                avatar: makeAvatarSvg("Dilnoza Saidova", "#C026D3", "#701A75", false)
+            },
+            {
+                id: 15,
+                name: "Mirjalol Qosimov",
+                role: "Senior Android & Kotlin Architect",
+                pillar: "PDP Academy",
+                category: "mobile_ai",
+                exp: "7+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Kotlin", "Jetpack Compose", "Coroutines", "Clean Arch"],
+                bio: "Telekom va bank sohasidagi yirik Android ilovalar bosh muhandisi.",
+                avatar: makeAvatarSvg("Mirjalol Qosimov", "#16A34A", "#14532D", false)
+            },
+            {
+                id: 16,
+                name: "Kamola Usmonova",
+                role: "Cambridge IELTS 8.5 & IT English Head",
+                pillar: "PDP School",
+                category: "junior_school",
+                exp: "8+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["IELTS 8.5", "Technical English", "SAT Verbal", "Public Speaking"],
+                bio: "Dasturchilar va maktab bitiruvchilarini xalqaro kompaniyalarda ingliz tilida erkin ishlashga tayyorlovchi ustoz.",
+                avatar: makeAvatarSvg("Kamola Usmonova", "#E11D48", "#881337", false)
+            },
+            {
+                id: 17,
+                name: "Farrux Xudoyberdiyev",
+                role: "Senior .NET & Enterprise Architect",
+                pillar: "PDP University",
+                category: "backend",
+                exp: "9+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["C# .NET 8", "Azure Cloud", "MS SQL", "Microservices"],
+                bio: "AQSh va Yevropa korporatsiyalari uchun .NET platformasida korporativ tizimlar qura oladigan mutaxassis.",
+                avatar: makeAvatarSvg("Farrux Xudoyberdiyev", "#4F46E5", "#1E1B4B", false)
+            },
+            {
+                id: 18,
+                name: "Shoxrux Olimov",
+                role: "Unity 3D & AR/VR Game Developer",
+                pillar: "PDP Junior",
+                category: "junior_school",
+                exp: "5+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Unity 3D", "C#", "Blender 3D", "VR Oculus"],
+                bio: "O'smirlar va yoshlarga 3D o'yin fizikasi hamda virtual reallik olamini yaratishni o'rgatuvchi ustoz.",
+                avatar: makeAvatarSvg("Shoxrux Olimov", "#9333EA", "#581C87", false)
+            },
+            {
+                id: 19,
+                name: "Zarina Bekmurodova",
+                role: "Senior QA Automation & SDET Lead",
+                pillar: "PDP Academy",
+                category: "frontend",
+                exp: "6+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Playwright", "Cypress", "TypeScript", "API Testing"],
+                bio: "Dasturiy ta'minot sifatini avtomatlashtirilgan testlar orqali tekshirish bo'yicha yetakchi ustoza.",
+                avatar: makeAvatarSvg("Zarina Bekmurodova", "#0D9488", "#115E59", false)
+            },
+            {
+                id: 20,
+                name: "Bekzod Toshmatov",
+                role: "Robotics & IoT Hardware Engineer",
+                pillar: "PDP Junior",
+                category: "junior_school",
+                exp: "6+ yil",
+                isHero: false,
+                votes: 0,
+                stack: ["Arduino", "Raspberry Pi", "C++", "3D Printing"],
+                bio: "Maktab va Junior o'quvchilari bilan dronlar, aqlli uy tizimlari va jangovar robotlar yasovchi muhandis.",
+                avatar: makeAvatarSvg("Bekzod Toshmatov", "#D97706", "#78350F", false)
+            }
+        ];
+
+        // Loyiha namunalari
+        const studentProjectsData = [
+            {
+                title: "UzPay AI — Ovozli Mobil Banking",
+                author: "Sardor va 3 nafar PDP Academy bitiruvchisi",
+                pillar: "Academy",
+                stack: ["Flutter", "FastAPI", "Whisper AI"],
+                desc: "Ko'zi ojiz va band insonlar uchun ovozli buyruq orqali pul o'tkazish va kommunal to'lovlarni bajaruvchi sun'iy intellekt ilovasi.",
+                color: "#1DB510"
+            },
+            {
+                title: "Tashkent Smart Traffic AI",
+                author: "PDP University 3-kurs AI jamoasi",
+                pillar: "University",
+                stack: ["YOLOv9", "Python", "React Dashboard"],
+                desc: "Chorrahalardagi kameralar orqali mashinalar oqimini real vaqtda sanab, svetofor vaqtini aqlli boshqaruvchi tizim.",
+                color: "#1F5FA3"
+            },
+            {
+                title: "Samarkand Cyber Obby 3D",
+                author: "Azizbek (11 yosh, PDP Junior o'quvchisi)",
+                pillar: "Junior",
+                stack: ["Roblox Studio", "Lua Script", "3D Modeling"],
+                desc: "Registon maydoni va kelajak kiber-shaharchasida sarguzashtlardan o'tishga mo'ljallangan ko'p foydalanuvchili 3D o'yin.",
+                color: "#6E3AA6"
+            },
+            {
+                title: "EcoDrone Agro-Scanner",
+                author: "PDP School 10-sinf Robototexnika jamoasi",
+                pillar: "School",
+                stack: ["Arduino C++", "IoT Sensors", "Python"],
+                desc: "Qishloq xo'jaligi maydonlarida tuproq namligi va o'simlik kasalliklarini avtomatik aniqlovchi avtonom mini-dron.",
+                color: "#A35207"
+            },
+            {
+                title: "MedBook Uzbekistan CRM",
+                author: "PDP Academy Frontend & Java guruhi",
+                pillar: "Academy",
+                stack: ["Next.js 15", "Java Spring", "PostgreSQL"],
+                desc: "Shifokor qabuliga onlayn yozilish, elektron tibbiy karta va laboratoriya tahlillarini telegram-botga yuboruvchi platforma.",
+                color: "#0F766E"
+            },
+            {
+                title: "IELTS AI Speaking Examiner",
+                author: "PDP University & School qo'shma jamoasi",
+                pillar: "University",
+                stack: ["OpenAI Realtime", "TypeScript", "Tailwind"],
+                desc: "O'quvchining ingliz tilidagi talaffuzi, grammatikasi va lug'at boyligini 30 soniyada baholab, IELTS ballini bashorat qiluvchi platforma.",
+                color: "#1F5FA3"
+            }
+        ];
+
+        function renderStudentProjects(filterPillar = 'all') {
+            const grid = document.getElementById('studentProjectsGrid');
+            if (!grid) return;
+            const list = filterPillar === 'all' ? studentProjectsData : studentProjectsData.filter(p => p.pillar === filterPillar);
+            grid.innerHTML = list.map(p => `
+                <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4 text-xs text-slate-400">
+                            <span class="w-2 h-2 rounded-full" style="background:${p.color}"></span>
+                            <span>PDP ${p.pillar}</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-1">${p.title}</h3>
+                        
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">${p.desc}</p>
+                                            </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${p.stack.map(s => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-900 text-slate-300">${s}</span>`).join('')}
+                        </div>
+                        <button onclick="playSfx('click'); openSurveyModal('PDP ${p.pillar}')" class="text-sm text-pdp-neon hover:underline">
+                            Batafsil →
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProjects(pillar, btn) {
+            playSfx('click');
+            document.querySelectorAll('.proj-tab').forEach(b => {
+                b.className = 'proj-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800';
+            });
+            if (btn) {
+                btn.className = 'proj-tab px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-950';
+            }
+            renderStudentProjects(pillar);
+        }
+
+
+        let currentMentorFilter = 'all';
+
+        function renderHeroMentorsHall() {
+            const grid = document.getElementById('heroMentorsGrid');
+            const barsBox = document.getElementById('heroVotesBars');
+            const totalEl = document.getElementById('totalHeroVotesCount');
+            const leaderEl = document.getElementById('heroLeaderStatus');
+            if (!grid) return;
+
+            const heroes = mentorsList.filter(m => m.isHero);
+            const totalVotes = heroes.reduce((sum, h) => sum + h.votes, 0);
+            const maxVote = Math.max(...heroes.map(h => h.votes), 1);
+            const sortedHeroes = [...heroes].sort((a, b) => b.votes - a.votes);
+
+            if (totalEl) totalEl.textContent = totalVotes.toLocaleString('uz-UZ');
+            if (leaderEl && sortedHeroes[0]) {
+                leaderEl.innerHTML = sortedHeroes[0].votes > 0 ? `Hozir oldinda: <strong class="text-white">${sortedHeroes[0].name}</strong>` : 'Hali ovoz berilmagan';
+            }
+
+            grid.innerHTML = heroes.map(h => `
+                <div class="hero-mentor-card rounded-3xl p-5 flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs text-amber-400 font-medium">${h.pillar}</span>
+                            <span class="text-xs text-slate-400">${h.votes.toLocaleString('uz-UZ')} ovoz</span>
+                        </div>
+                        <div class="relative mb-4 rounded-2xl overflow-hidden">
+                            <img src="${h.avatar}" alt="${h.name}" class="w-full h-40 object-cover">
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">${h.name}</h3>
+                        <p class="text-sm text-slate-300 mb-1">${h.role}</p>
+                        <p class="text-xs text-slate-400 mb-3">${h.exp} tajriba</p>
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            ${h.stack.map(s => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-900 text-slate-300">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-800">
+                        <button onclick="voteForHero(${h.id})" class="py-2.5 px-3 rounded-xl bg-white text-slate-950 font-medium text-xs hover:bg-slate-200 transition">
+                            Ovoz berish
+                        </button>
+                        <button onclick="openMentorModal(${h.id})" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs border border-slate-700 transition">
+                            Profil
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            if (barsBox) {
+                barsBox.innerHTML = sortedHeroes.map((h, idx) => {
+                    const pct = Math.round((h.votes / maxVote) * 100);
+                    return `
+                        <div class="py-2">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-white font-medium">${idx + 1}. ${h.name} <span class="text-slate-400 font-normal">· ${h.pillar}</span></span>
+                                <span class="text-slate-400 font-normal">${h.votes.toLocaleString('uz-UZ')}</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                                <div class="h-full rounded-full transition-all duration-500" style="background:${idx === 0 ? 'var(--amber)' : '#C2D0CB'}; width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderMentors(filter = 'all') {
+            currentMentorFilter = filter;
+            const grid = document.getElementById('mentorsGrid');
+            if (!grid) return;
+
+            const list = mentorsList.filter(m => {
+                if (filter === 'all') return true;
+                if (filter === 'hero') return m.isHero;
+                return m.category === filter;
+            });
+
+            grid.innerHTML = list.map(m => `
+                <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="relative mb-3 rounded-2xl overflow-hidden">
+                            ${m.avatar.startsWith('data:')
+                                ? `<img src="${m.avatar}" alt="${m.name}" class="w-full h-36 object-cover">`
+                                : `<div class="photo-slot"><img src="${m.avatar}" alt="${m.name}" loading="lazy"></div>`}
+                            ${m.isHero ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md gold-badge text-[11px] font-medium">Oy ustozi</span>` : ''}
+                        </div>
+                        <h3 class="text-base font-semibold text-white">${m.name}</h3>
+                        <p class="text-sm text-slate-300">${m.role}</p>
+                        <p class="text-xs text-slate-400 mt-1 mb-3">${m.pillar}${m.exp ? ' · ' + m.exp : ''}</p>
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            ${m.stack.map(s => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-900 text-slate-300">${s}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
+                        <span class="text-xs text-slate-400">${m.pillar}</span>
+                        <button onclick="openMentorModal(${m.id})" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-pdp-neon hover:text-slate-950 text-white font-medium text-xs border border-slate-700 transition">
+                            Batafsil
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMentors(cat, btn) {
+            playSfx('click');
+            document.querySelectorAll('.mentor-tab').forEach(b => {
+                b.className = 'mentor-tab px-4 py-2 rounded-xl text-xs bg-slate-900 text-slate-300 border border-slate-800 font-medium transition';
+            });
+            if (btn) {
+                btn.className = 'mentor-tab px-4 py-2 rounded-xl text-xs bg-white text-slate-950 font-medium transition';
+            }
+            renderMentors(cat);
+        }
+
+        function voteForHero(id) {
+            const hero = mentorsList.find(m => m.id === id);
+            if (!hero) return;
+            hero.votes += 1;
+            playSfx('vote');
+            renderHeroMentorsHall();
+            renderMentors(currentMentorFilter);
+            showToast("Ovozingiz qabul qilindi", `${hero.name} uchun ovoz berdingiz.`);
+        }
+
+        function openMentorModal(id) {
+            const m = mentorsList.find(x => x.id === id);
+            if (!m) return;
+            const modal = document.getElementById('mentorProfileModal');
+            const body = document.getElementById('mentorModalBody');
+            if (!modal || !body) return;
+
+            body.innerHTML = `
+                <div class="flex items-center gap-4 mb-4">
+                    <img src="${m.avatar}" alt="${m.name}" class="w-20 h-20 rounded-full object-cover" >
+                    <div>
+                        <span class="text-xs text-slate-400">${m.pillar}${m.exp ? ' · ' + m.exp + ' tajriba' : ''}</span>
+                        <h3 class="text-xl font-semibold text-white">${m.name}</h3>
+                        <p class="text-sm text-slate-300">${m.role}</p>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">${m.bio}</p>
+                <div class="flex flex-wrap gap-1.5 mb-5">
+                    ${m.stack.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-900 text-slate-300">${t}</span>`).join('')}
+                </div>
+                <button onclick="closeMentorModal(); openSurveyModal('${m.pillar}');" class="w-full py-3 rounded-xl bg-pdp-neon text-slate-950 font-medium text-sm">
+                    Shu ustoz guruhiga yozilish
+                </button>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMentorModal() {
+            const modal = document.getElementById('mentorProfileModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // 4. "pdp bug hunter" arkada mini-o'yini va jonli kod sandbox
+        let bugScore = 0;
+        let bugBest = 0;
+        let bugTimeLeft = 30;
+        let bugInterval = null;
+        let bugSpawnInterval = null;
+
+        function startBugHunterGame() {
+            const arena = document.getElementById('bugGameArena');
+            if (!arena) return;
+            playSfx('vote');
+            bugScore = 0;
+            bugTimeLeft = 30;
+            updateBugGameHUD();
+            arena.innerHTML = '';
+
+            if (bugInterval) clearInterval(bugInterval);
+            if (bugSpawnInterval) clearInterval(bugSpawnInterval);
+
+            spawnBugTarget();
+            bugSpawnInterval = setInterval(spawnBugTarget, 650);
+            bugInterval = setInterval(() => {
+                bugTimeLeft--;
+                updateBugGameHUD();
+                if (bugTimeLeft <= 0) {
+                    endBugHunterGame();
+                }
+            }, 1000);
+        }
+
+        function spawnBugTarget() {
+            const arena = document.getElementById('bugGameArena');
+            if (!arena) return;
+            arena.innerHTML = '';
+            const isGold = Math.random() > 0.72;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'absolute w-11 h-11 rounded-full flex items-center justify-center text-lg transition transform active:scale-75 ' +
+                (isGold ? 'bg-amber-400 text-slate-950' : 'bg-white text-slate-950');
+            btn.style.left = Math.floor(Math.random() * 78 + 6) + '%';
+            btn.style.top = Math.floor(Math.random() * 68 + 10) + '%';
+            btn.innerHTML = isGold ? '<i class="fa-solid fa-bolt"></i>' : '<i class="fa-solid fa-bug"></i>';
+            btn.onclick = () => {
+                playSfx('bug');
+                bugScore += isGold ? 30 : 15;
+                if (bugScore > bugBest) bugBest = bugScore;
+                updateBugGameHUD();
+                spawnBugTarget();
+            };
+            arena.appendChild(btn);
+        }
+
+        function updateBugGameHUD() {
+            const s = document.getElementById('bugGameScore');
+            const t = document.getElementById('bugGameTime');
+            const b = document.getElementById('bugGameBest');
+            if (s) s.textContent = bugScore;
+            if (t) t.textContent = bugTimeLeft + 's';
+            if (b) b.textContent = bugBest;
+        }
+
+        function endBugHunterGame() {
+            clearInterval(bugInterval);
+            clearInterval(bugSpawnInterval);
+            const arena = document.getElementById('bugGameArena');
+            if (!arena) return;
+            const won = bugScore >= 150;
+            if (won) playSfx('win');
+            arena.innerHTML = `
+                <div class="text-center p-4">
+                    <h4 class="text-lg font-black text-white mb-1">${bugScore} ball</h4>
+                    <p class="text-xs text-slate-300 mb-3">${won ? 'Zo\'r natija!' : 'Yana bir marta urinib ko\'ring.'}</p>
+                    <button onclick="startBugHunterGame()" class="px-5 py-2.5 rounded-xl bg-white text-slate-950 font-medium text-xs">
+                        Qayta o'ynash
+                    </button>
+                </div>
+            `;
+        }
+
+        const liveCodeSamples = {
+            card: `<style>
+  body { background:#FCFDFC; color:#04191E; font-family:system-ui, sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+  .box { background:#fff; border:1px solid #DFE7E4; border-radius:10px; padding:18px 26px; text-align:center; }
+  button { background:#1DB510; color:#04191E; border:none; padding:8px 16px; border-radius:6px; cursor:pointer; margin-top:8px; }
+</style>
+<div class="box">
+  <h3>Salom, dunyo</h3>
+  <p>Bu sahifani o'zim yozdim.</p>
+  <button onclick="this.innerText='Ishladi!'">Bosing</button>
+</div>`,
+            game: `<style>
+  body { background:#FCFDFC; color:#04191E; font-family:system-ui, sans-serif; text-align:center; padding-top:20px; margin:0; }
+  #orb { width:54px; height:54px; background:#6E3AA6; border-radius:50%; margin:14px auto; cursor:pointer; transition:0.2s; }
+</style>
+<h4>Kliker</h4>
+<div>Ball: <b id="pts">0</b></div>
+<div id="orb" onclick="add()"></div>
+<script>
+  let p = 0;
+  function add(){
+    p += 10;
+    document.getElementById('pts').innerText = p;
+    document.getElementById('orb').style.transform = 'translateX(' + (Math.random()*120-60) + 'px)';
+  }
+<\/script>`,
+            salary: `<style>
+  body { background:#FCFDFC; color:#04191E; font-family:system-ui, sans-serif; text-align:center; padding-top:25px; margin:0; }
+  input { border:1px solid #D3DCDA; padding:8px; border-radius:6px; text-align:center; }
+</style>
+<h4>Soatlik stavka × 180 soat</h4>
+<input type="number" value="10" oninput="document.getElementById('res').innerText = (this.value * 180) + ' $ / oy'">
+<h2 id="res">1800 $ / oy</h2>`
+        };
+
+        function loadCodeSample(key) {
+            const ed = document.getElementById('liveCodeEditor');
+            if (ed && liveCodeSamples[key]) {
+                ed.value = liveCodeSamples[key];
+                runLiveCode();
+            }
+        }
+
+        function runLiveCode() {
+            const ed = document.getElementById('liveCodeEditor');
+            const out = document.getElementById('liveCodeOutput');
+            if (!ed || !out) return;
+            if (!ed.value.trim()) ed.value = liveCodeSamples.card;
+            out.srcdoc = ed.value;
+        }
+
+        // 5. it viktorina, kampuslar va faq
+        const quizQuestions = [
+            {
+                q: "1. Qaysi yosh toifasi uchun IT ta'lim qidiryapsiz?",
+                opts: [
+                    { text: "11–16 yosh (o'smirlar uchun dasturlash va robototexnika)", tag: "junior" },
+                    { text: "1–11 sinf (xususiy maktab)", tag: "school" },
+                    { text: "Abituriyent (IT bo'yicha bakalavriat)", tag: "university" },
+                    { text: "Kasb o'zgartirmoqchiman (noldan IT kurs)", tag: "academy" }
+                ]
+            },
+            {
+                q: "2. Sizga ko'proq qaysi yo'nalish yoqadi?",
+                opts: [
+                    { text: "Zamonaviy veb-saytlar va mobil ilovalar yaratish", tag: "academy" },
+                    { text: "Arduino robotlar va oddiy o'yinlar yasash", tag: "junior" },
+                    { text: "Chuqur nazariya va oliy ma'lumot diplomi", tag: "university" },
+                    { text: "Maktab fanlari bilan birga IT va ingliz tili", tag: "school" }
+                ]
+            },
+            {
+                q: "3. Qanday ta'lim formati sizga qulay?",
+                opts: [
+                    { text: "2,5 oy Foundation + 9–10 oylik amaliy dastur", tag: "academy" },
+                    { text: "Maktabdan bo'sh vaqtda haftasiga 3 kun", tag: "junior" },
+                    { text: "Pearson BTEC asosidagi oliy ta'lim", tag: "university" },
+                    { text: "To'liq kunlik maktab", tag: "school" }
+                ]
+            },
+            {
+                q: "4. Qanday yakuniy hujjat yoki natija muhim?",
+                opts: [
+                    { text: "Real portfolio va IT kompaniyaga ishga joylashish", tag: "academy" },
+                    { text: "Bakalavr diplomi", tag: "university" },
+                    { text: "Maktab attestati va kuchli ingliz tili", tag: "school" },
+                    { text: "Farzandim o'zi yasagan loyihalar", tag: "junior" }
+                ]
+            },
+            {
+                q: "5. Kuniga qancha vaqtni IT o'rganishga ajrata olasiz?",
+                opts: [
+                    { text: "Kuniga 4–6 soat intensiv kod yozish va kovorking", tag: "academy" },
+                    { text: "To'liq universitet jadvali va stajirovka", tag: "university" },
+                    { text: "Maktab darslari bilan birga 08:30–17:30", tag: "school" },
+                    { text: "Kuniga 1.5–2 soat qiziqarli amaliy mashg'ulot", tag: "junior" }
+                ]
+            },
+            {
+                q: "6. Qaysi texnologiyani birinchi bo'lib sinab ko'rgan bo'lardingiz?",
+                opts: [
+                    { text: "Frontend, Backend yoki Android", tag: "academy" },
+                    { text: "Algoritmlar, ma'lumotlar bazasi, tarmoqlar", tag: "university" },
+                    { text: "Matematika va ingliz tili", tag: "school" },
+                    { text: "Python va Arduino", tag: "junior" }
+                ]
+            },
+            {
+                q: "7. Jamoada ishlash va musobaqalarga munosabatingiz?",
+                opts: [
+                    { text: "Startap jamoalarda real buyurtmalar ustida ishlash", tag: "academy" },
+                    { text: "Xalqaro ilmiy va R&D AI hackathonlarda qatnashish", tag: "university" },
+                    { text: "Respublika fan va dasturlash olimpiadalarida yutish", tag: "school" },
+                    { text: "Robototexnika musobaqalarida qatnashish", tag: "junior" }
+                ]
+            },
+            {
+                q: "8. Yaqin 1–3 yildagi asosiy maqsadingiz nima?",
+                opts: [
+                    { text: "Tezroq daromadli dasturchi bo'lib ishga kirish", tag: "academy" },
+                    { text: "Farzandimning vaqtini foydali kodlashga yo'naltirish", tag: "junior" },
+                    { text: "Xalqaro IT kompaniyada Senior/Lead muhandis bo'lish", tag: "university" },
+                    { text: "Maktabni bitiriboq TOP universitet grantini yutish", tag: "school" }
+                ]
+            }
+        ];
+
+        let quizIdx = 0;
+        let quizScores = { academy: 0, university: 0, school: 0, junior: 0 };
+
+        function renderQuizStep() {
+            const qText = document.getElementById('quizQuestionText');
+            const optsGrid = document.getElementById('quizOptionsGrid');
+            const counter = document.getElementById('quizStepCounter');
+            const bar = document.getElementById('quizProgressBar');
+            if (!qText || !optsGrid) return;
+
+            const item = quizQuestions[quizIdx];
+            if (counter) counter.textContent = `${quizIdx + 1} / ${quizQuestions.length}`;
+            if (bar) bar.style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+
+            qText.textContent = item.q.replace(/^\d+\.\s*/, '');
+            optsGrid.innerHTML = item.opts.map(o => `
+                <button onclick="pickQuizOption('${o.tag}')" class="text-left p-4 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-700 hover:border-slate-500 transition">
+                    <span class="text-sm text-slate-200">${o.text}</span>
+                </button>
+            `).join('');
+        }
+
+        function pickQuizOption(tag) {
+            quizScores[tag] = (quizScores[tag] || 0) + 1;
+            if (quizIdx < quizQuestions.length - 1) {
+                quizIdx++;
+                renderQuizStep();
+            } else {
+                const best = Object.entries(quizScores).sort((a, b) => b[1] - a[1])[0][0];
+                const resMap = {
+                    academy: {
+                        t: "Sizga PDP Academy mos keladi",
+                        d: "Avval 2,5 oylik Foundation, so'ng imtihon va 9–10 oylik asosiy dastur: Frontend, Backend yoki mobil dasturlash."
+                    },
+                    university: {
+                        t: "Sizga PDP University mos keladi",
+                        d: "Pearson BTEC dasturi asosidagi bakalavriat. Kampus Sergeli tumanida, batafsil: university.pdp.uz."
+                    },
+                    school: {
+                        t: "Sizga PDP School (1–11 sinf) mos keladi",
+                        d: "Oddiy maktab dasturi va unga qo'shimcha IT, matematika hamda ingliz tili."
+                    },
+                    junior: {
+                        t: "Sizga PDP Junior (11–16 yosh) mos keladi",
+                        d: "Python asoslari, web va Arduino robototexnika — maktabdan bo'sh vaqtda."
+                    }
+                };
+                const r = resMap[best] || resMap.academy;
+                document.getElementById('quizQuestionBox').classList.add('hidden');
+                const rBox = document.getElementById('quizResultBox');
+                rBox.classList.remove('hidden');
+                document.getElementById('quizResultTitle').textContent = r.t;
+                document.getElementById('quizResultDesc').textContent = r.d;
+            }
+        }
+
+        function restartQuiz() {
+            quizIdx = 0;
+            quizScores = { academy: 0, university: 0, school: 0, junior: 0 };
+            document.getElementById('quizQuestionBox').classList.remove('hidden');
+            document.getElementById('quizResultBox').classList.add('hidden');
+            renderQuizStep();
+        }
+
+        // 6 ta Kampus
+        const campusesData = [
+            {
+                name: "PDP University — Sergeli kampusi",
+                address: "Toshkent sh., Sergeli tumani, Yangi Sergeli yo'li, 12",
+                note: "Sayt: university.pdp.uz",
+                facilities: ["PDP University bakalavriat", "Pearson BTEC dasturi", "Qabul: admissions@university.pdp.uz"],
+                graphic: makeCampusGraphicSvg('#1DB510', 'SG', 'Sergeli')
+            },
+            {
+                name: "PDP Academy — Chilonzor filiali",
+                address: "Toshkent sh., Chilonzor tumani",
+                note: "Aniq manzil va ish vaqtini qabul bo'limidan so'rang",
+                facilities: ["Foundation kursi", "Asosiy dasturlar", "Oflayn darslar"],
+                graphic: makeCampusGraphicSvg('#1F5FA3', 'CH', 'Chilonzor')
+            },
+            {
+                name: "PDP Academy — Mirobod filiali",
+                address: "Toshkent sh., Mirobod tumani",
+                note: "Aniq manzil va ish vaqtini qabul bo'limidan so'rang",
+                facilities: ["Foundation kursi", "Asosiy dasturlar", "Oflayn darslar"],
+                graphic: makeCampusGraphicSvg('#6E3AA6', 'MB', 'Mirobod')
+            },
+            {
+                name: "Onlayn ta'lim",
+                address: "Toshkentdan tashqarida yashovchilar uchun",
+                note: "Darslar onlayn formatda ham o'tiladi",
+                facilities: ["Onlayn darslar", "Uydan turib o'qish"],
+                graphic: makeCampusGraphicSvg('#0F766E', 'ON', 'Onlayn')
+            }
+        ];
+
+        function selectCampus(idx, btn = null) {
+            const c = campusesData[idx];
+            if (!c) return;
+            document.querySelectorAll('.campus-btn').forEach(b => {
+                b.className = 'campus-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-800';
+            });
+            if (btn) {
+                btn.className = 'campus-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-950';
+            }
+            const img = document.getElementById('campusPreviewImg'); img.style.opacity = 0; setTimeout(() => { img.src = c.graphic; img.style.opacity = 1; }, 180);
+            document.getElementById('campusCoordsBadge').textContent = c.note;
+            document.getElementById('campusNameTitle').textContent = c.name;
+            document.getElementById('campusAddressText').textContent = c.address;
+                                    document.getElementById('campusFacilitiesList').innerHTML = c.facilities.map(f => `
+                <div class="py-2 border-b border-slate-800 text-sm text-slate-300 flex items-center gap-2.5">
+                    <span class="w-1 h-1 rounded-full bg-slate-500"></span>
+                    <span>${f}</span>
+                </div>
+            `).join('');
+        }
+
+        // FAQ
+        const faqsData = [
+            {
+                cat: "academy",
+                q: "PDP Academy kurslariga kirish uchun oldindan dasturlashni bilish shartmi?",
+                a: "Yo'q. Avval 2,5 oylik Foundation kursida dasturlash asoslari o'rgatiladi. Undan keyin imtihon topshirib, 9–10 oylik asosiy dasturga o'tiladi."
+            },
+            {
+                cat: "junior",
+                q: "PDP Junior'ga necha yoshdan qabul qilinadi va dars vaqtlari qanday?",
+                a: "PDP Junior'ga 11 yoshdan 16 yoshgacha o'quvchilar qabul qilinadi. Darslar maktabdan bo'sh vaqtga moslab qo'yiladi."
+            },
+            {
+                cat: "university",
+                q: "PDP University diplomi O'zbekistonda va xalqaro miqyosda tan olinadimi?",
+                a: "PDP University o'quv dasturi Pearson BTEC tizimiga asoslangan. Diplom va akkreditatsiya bo'yicha aniq ma'lumot: university.pdp.uz."
+            },
+            {
+                cat: "school",
+                q: "PDP School'da ovqatlanish va transport bormi?",
+                a: "Ovqatlanish, transport va dars jadvali haqida qabul bo'limidan so'rang: +998 90 021 93 83."
+            },
+            {
+                cat: "academy",
+                q: "Ma'lum bir ustoz guruhiga yozilsa bo'ladimi?",
+                a: "Ustoz profilini ochib, “Shu ustoz guruhiga yozilish” tugmasini bosing. Joy bor-yo'qligini qabul bo'limi aytadi."
+            }
+        ];
+
+        let activeFaqCat = 'all';
+
+        function renderFaqs() {
+            const container = document.getElementById('faqAccordionContainer');
+            const query = (document.getElementById('faqSearchInput')?.value || '').trim().toLowerCase();
+            if (!container) return;
+
+            const list = faqsData.filter(f => {
+                const matchCat = activeFaqCat === 'all' || f.cat === activeFaqCat;
+                const matchQ = !query || f.q.toLowerCase().includes(query) || f.a.toLowerCase().includes(query);
+                return matchCat && matchQ;
+            });
+
+            container.innerHTML = list.map((f, i) => `
+                <div class="border-b border-slate-700">
+                    <button onclick="document.getElementById('faq-a-${i}').classList.toggle('hidden'); this.parentElement.classList.toggle('faq-open')" class="w-full py-5 text-left flex items-center justify-between gap-4">
+                        <span class="font-medium text-white text-base">${f.q}</span>
+                        <i class="fa-solid fa-plus text-slate-400 text-sm"></i>
+                    </button>
+                    <div id="faq-a-${i}" class="hidden pb-5 text-sm text-slate-300 max-w-2xl leading-relaxed">
+                        ${f.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterFaqsByCategory(cat, btn) {
+            activeFaqCat = cat;
+            document.querySelectorAll('.faq-cat-btn').forEach(b => {
+                b.className = 'faq-cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700';
+            });
+            if (btn) {
+                btn.className = 'faq-cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-white text-slate-950';
+            }
+            renderFaqs();
+        }
+
+        // 6. PDP AI — brauzer ichida ishlaydigan kichik yordamchi
+        // Internet va API kalitsiz ishlaydi: savolni tushunish uchun so'z o'xshashligi,
+        // imlo xatolariga chidamli taqqoslash va suhbat konteksti ishlatiladi.
+        const AI = (() => {
+            const norm = t => t.toLowerCase()
+                .replace(/[ʻʼ‘’`´']/g, '')
+                .replace(/[ё]/g, 'е')
+                .replace(/[^a-zа-я0-9\s+]/gi, ' ')
+                .replace(/\s+/g, ' ').trim();
+
+            // Kirill → lotin (oddiy so'zlarni tushunish uchun)
+            const cyr = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'s',ч:'ch',ш:'sh',щ:'sh',ы:'i',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h',ь:'',ъ:'' };
+            const toLatin = t => t.split('').map(c => cyr[c] !== undefined ? cyr[c] : c).join('');
+
+            const lev = (a, b) => {
+                if (Math.abs(a.length - b.length) > 2) return 9;
+                const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+                for (let j = 1; j <= b.length; j++) d[0][j] = j;
+                for (let i = 1; i <= a.length; i++)
+                    for (let j = 1; j <= b.length; j++)
+                        d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+                return d[a.length][b.length];
+            };
+            // so'z kalit so'zga mos keladimi (qo'shimchalar va imlo xatolari bilan)
+            const match = (word, key) => {
+                if (word === key) return 1;
+                if (key.length >= 4 && word.startsWith(key.slice(0, Math.max(4, key.length - 2)))) return 0.9;
+                if (word[0] !== key[0]) return 0;
+                if (key.length >= 5 && lev(word.slice(0, key.length + 1), key) <= 1) return 0.75;
+                if (key.length >= 7 && lev(word.slice(0, key.length + 1), key) <= 2) return 0.6;
+                return 0;
+            };
+
+            const go = (sel) => ({ label: "Bo'limga o'tish", run: () => scrollToSection(sel) });
+            const form = (pillar) => ({ label: "Sinov darsiga yozilish", run: () => { toggleAiChat(false); openSurveyModal(pillar); } });
+
+            // Bilimlar bazasi — faqat saytdagi tasdiqlangan ma'lumotlar
+            const KB = [
+                { id: 'salom', keys: ['salom', 'assalomu', 'alaykum', 'hello', 'hi', 'privet', 'qalay', 'yaxshimisiz'],
+                  a: () => pick(["Assalomu alaykum! Men PDP AI — sayt bo'yicha yordamchiman. Qaysi yo'nalish qiziqtiradi: Junior, School, University yoki Academy?",
+                                 "Salom! Savolingizni yozing — muassasalar, qabul, manzil yoki ustozlar haqida javob beraman."]) },
+                { id: 'rahmat', keys: ['rahmat', 'raxmat', 'tashakkur', 'spasibo', 'thanks', 'zor', 'yaxshi'],
+                  a: () => pick(["Arzimaydi! Yana savol bo'lsa, yozavering.", "Marhamat! Sinov darsiga yozilmoqchi bo'lsangiz, pastdagi tugmani bosing."]),
+                  acts: [form()] },
+                { id: 'junior', topic: 'PDP Junior', keys: ['junior', 'junyor', 'bola', 'bolalar', 'farzand', 'osmir', 'robot', 'robototexnika', 'arduino', 'kids'],
+                  a: () => "<b>PDP Junior</b> — 11–16 yoshdagi o'smirlar uchun. Yo'nalishlar: Python asoslari (11–13 yosh), web va o'yinlar (13–16 yosh) hamda Arduino robototexnikasi. Darslar maktabdan bo'sh vaqtga moslab qo'yiladi.",
+                  acts: [go('#pdp-junior'), form('PDP Junior')] },
+                { id: 'school', topic: 'PDP School', keys: ['school', 'maktab', 'sinf', 'skul', 'shkola'],
+                  a: () => "<b>PDP School</b> — 1–11 sinf uchun xususiy maktab. Oddiy maktab dasturiga qo'shimcha ravishda IT, matematika va ingliz tiliga ko'proq e'tibor beriladi.",
+                  acts: [go('#pdp-school'), form('PDP School')] },
+                { id: 'university', topic: 'PDP University', keys: ['university', 'universitet', 'univer', 'oliy', 'bakalavr', 'bakalavriat', 'btec', 'pearson', 'talaba', 'diplom', 'abituriyent'],
+                  a: () => "<b>PDP University</b> — xususiy IT universiteti. O'quv dasturi Buyuk Britaniyaning <b>Pearson BTEC</b> tizimiga asoslangan. Kampus: Toshkent, Sergeli tumani, Yangi Sergeli yo'li, 12. Rasmiy sayt: university.pdp.uz",
+                  acts: [go('#pdp-university'), form('PDP University')] },
+                { id: 'academy', topic: 'PDP Academy', keys: ['academy', 'akademiya', 'kurs', 'kurslar', 'bootcamp', 'foundation', 'noldan', 'dasturchi', 'dasturlash', 'kasb'],
+                  a: () => "<b>PDP Academy</b> dasturlashni noldan o'rgatadi. Avval <b>2,5 oylik Foundation</b> — dasturlash asoslari, so'ng imtihon va <b>9–10 oylik asosiy dastur</b>: Frontend, Backend yoki mobil dasturlash. Ta'lim oflayn va onlayn.",
+                  acts: [go('#pdp-academy'), form('PDP Academy')] },
+                { id: 'yosh', keys: ['yosh', 'yoshdan', 'necha', 'yoshli', 'yoshga'],
+                  a: (ctx) => {
+                      const m = { 'PDP Junior': "PDP Junior'ga <b>11 yoshdan 16 yoshgacha</b> qabul qilinadi.",
+                                  'PDP School': "PDP School <b>1–11 sinf</b> o'quvchilari uchun.",
+                                  'PDP University': "PDP University maktabni bitirgan abituriyentlar uchun (bakalavriat).",
+                                  'PDP Academy': "PDP Academy noldan boshlaydiganlar uchun — o'smirlar va kattalar." };
+                      return m[ctx.topic] || "Yosh bo'yicha: <b>Junior</b> — 11–16 yosh, <b>School</b> — 1–11 sinf, <b>University</b> — abituriyentlar, <b>Academy</b> — noldan boshlovchi o'smir va kattalar.";
+                  } },
+                { id: 'muddat', keys: ['muddat', 'davom', 'qancha vaqt', 'oy', 'oylik', 'yil', 'davomiyligi', 'necha oy'],
+                  a: (ctx) => ctx.topic === 'PDP Academy' || !ctx.topic
+                      ? "Academy'da: <b>2,5 oy</b> Foundation + imtihon + <b>9–10 oy</b> asosiy dastur."
+                      : `${ctx.topic} bo'yicha aniq o'quv muddatini qabul bo'limi aytadi: <b>+998 90 021 93 83</b>.` },
+                { id: 'narx', keys: ['narx', 'narxi', 'pul', 'tolov', 'summa', 'qimmat', 'arzon', 'necha pul', 'kontrakt', 'chegirma', 'grant', 'cena', 'stoimost'],
+                  a: () => "Narxlar saytda ko'rsatilmagan, chunki ular yo'nalish va formatga qarab farq qiladi. Aniq narxni qabul bo'limi aytadi: <b>+998 90 021 93 83</b>. Yoki formani to'ldiring — o'zimiz qo'ng'iroq qilamiz.",
+                  acts: [form()] },
+                { id: 'qabul', keys: ['qabul', 'yozilish', 'yozilmoq', 'royxat', 'royxatdan', 'kirish', 'imtihon', 'test', 'sinov', 'ariza', 'qanday kiraman'],
+                  a: (ctx) => ctx.topic === 'PDP Academy'
+                      ? "Academy'ga kirish: avval 2,5 oylik Foundation kursi, uning oxirida imtihon. Imtihondan o'tganlar asosiy dasturga o'tadi."
+                      : "Eng oson yo'li — bepul sinov darsiga yozilish. Formani to'ldirsangiz, qabul bo'limi bir ish kuni ichida bog'lanadi.",
+                  acts: [form()] },
+                { id: 'manzil', keys: ['manzil', 'qayerda', 'adres', 'filial', 'kampus', 'lokatsiya', 'joylashgan', 'sergeli', 'chilonzor', 'mirobod', 'xarita'],
+                  a: () => "Manzillar: <b>PDP University</b> — Sergeli tumani, Yangi Sergeli yo'li, 12. <b>PDP Academy</b> filiallari — Chilonzor va Mirobod tumanlarida. Toshkentdan tashqarida bo'lsangiz, onlayn o'qish ham mumkin.",
+                  acts: [go('#campuses')] },
+                { id: 'onlayn', keys: ['onlayn', 'online', 'masofaviy', 'uydan', 'viloyat'],
+                  a: () => "Ha, PDP Academy darslari oflayn va <b>onlayn</b> formatda o'tiladi. Viloyatda yashasangiz, onlayn formatni tanlashingiz mumkin.",
+                  acts: [form('PDP Academy')] },
+                { id: 'yonalish', keys: ['yonalish', 'frontend', 'backend', 'mobil', 'android', 'python', 'web', 'sayt', 'ilova', 'java', 'flutter', 'dizayn'],
+                  a: (ctx, q) => {
+                      if (/java|flutter|dizayn/.test(q)) return "Bu yo'nalish hozir mavjudligini aniq bilmayman — qabul bo'limidan so'rang: <b>+998 90 021 93 83</b>. Tasdiqlangan yo'nalishlar: Frontend, Backend, mobil dasturlash (Academy), Python va robototexnika (Junior).";
+                      return "Academy'da: <b>Frontend</b> (saytlar), <b>Backend</b> (server qismi) va <b>mobil dasturlash</b>. Junior'da: Python asoslari, web va robototexnika. Qaysi biri mosligini bilish uchun 2 daqiqalik testni topshiring.";
+                  },
+                  acts: [{ label: 'Testni boshlash', run: () => scrollToSection('#quiz') }] },
+                { id: 'ustoz', keys: ['ustoz', 'ustozlar', 'mentor', 'oqituvchi', 'teacher', 'domla', 'qahramon'],
+                  a: () => "Ustozlar «Ustozlar» bo'limida — filtr bilan yo'nalish bo'yicha saralash mumkin. Profilni ochib, o'sha ustoz guruhiga yozilsa bo'ladi. «Oy ustozi»ga ovoz ham berishingiz mumkin.",
+                  acts: [go('#mentors'), { label: 'Ovoz berish', run: () => scrollToSection('#hero-mentors') }] },
+                { id: 'mos', keys: ['qaysi', 'mos', 'tanlash', 'tanlay', 'maslahat', 'bilmayman', 'tavsiya'],
+                  a: () => "Yoshingiz va maqsadingizga bog'liq. 8 ta savolli testni topshiring — natijada qaysi muassasa mosligini ko'rasiz. Yoki menga yoshingizni yozing.",
+                  acts: [{ label: 'Testni boshlash', run: () => scrollToSection('#quiz') }] },
+                { id: 'litsenziya', keys: ['litsenziya', 'litsenziyasi', 'rasmiy', 'davlat', 'ishonchli', 'qachon', 'tashkil'],
+                  a: () => "PDP Academy 2019-yildan beri davlat litsenziyasi bilan faoliyat yuritadi. PDP University dasturi Pearson BTEC tizimiga asoslangan." },
+                { id: 'aloqa', keys: ['telefon', 'nomer', 'raqam', 'aloqa', 'boglanish', 'qongiroq', 'kontakt', 'telegram'],
+                  a: () => "Qabul bo'limi: <b>+998 90 021 93 83</b>. University uchun: admissions@university.pdp.uz",
+                  acts: [{ label: "Qo'ng'iroq qilish", run: () => { location.href = 'tel:+998900219383'; } }] },
+                { id: 'oyin', keys: ['oyin', 'bug', 'hunter', 'kod', 'muharrir', 'sinab'],
+                  a: () => "Saytda <b>Bug Hunter</b> o'yini va brauzerda HTML yozib ko'radigan <b>kod muharriri</b> bor.",
+                  acts: [go('#bug-hunter')] },
+                { id: 'kim', keys: ['kimsan', 'sen kim', 'bot', 'robot misan', 'ai', 'suniy'],
+                  a: () => "Men PDP AI — shu saytga o'rnatilgan kichik yordamchiman. Brauzeringiz ichida ishlayman va faqat saytdagi ma'lumotlar asosida javob beraman. Murakkab savollar uchun qabul bo'limiga yo'naltiraman." }
+            ];
+
+            const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+            const ctx = { topic: null, misses: 0 };
+
+            function score(text) {
+                const q = norm(toLatin(norm(text)));
+                const words = q.split(' ').filter(Boolean);
+                const results = KB.map(item => {
+                    let sc = 0;
+                    item.keys.forEach(k => {
+                        if (k.includes(' ')) { if (q.includes(k)) sc += 1.5; return; }
+                        let best = 0;
+                        words.forEach(w => { best = Math.max(best, match(w, k)); });
+                        sc += best;
+                    });
+                    return { item, sc };
+                }).filter(r => r.sc >= 0.6).sort((a, b) => b.sc - a.sc);
+                return { q, results };
+            }
+
+            function answer(text) {
+                const { q, results } = score(text);
+                if (!results.length) {
+                    ctx.misses++;
+                    return { html: ctx.misses > 1
+                        ? "Kechirasiz, bu savolga aniq javob bera olmayman. Qabul bo'limi yordam beradi: <b>+998 90 021 93 83</b>."
+                        : "Savolni to'liq tushunmadim. Junior, School, University, Academy, qabul, manzil yoki yo'nalishlar haqida so'rashingiz mumkin.",
+                        acts: ctx.misses > 1 ? [form()] : [] };
+                }
+                ctx.misses = 0;
+                // muassasa nomi bo'lsa — mavzu sifatida eslab qolamiz
+                const topicHit = results.find(r => r.item.topic);
+                if (topicHit) ctx.topic = topicHit.item.topic;
+                // savol turi (yosh, muddat, qabul...) muassasa nomidan ustun turadi, agar ikkalasi bo'lsa
+                const intent = results.find(r => !r.item.topic && !['salom', 'rahmat'].includes(r.item.id)) || results[0];
+                const main = (topicHit && intent.item.id && ['salom', 'rahmat', 'mos'].includes(intent.item.id)) ? topicHit : intent;
+                const it = main.item;
+                return { html: it.a(ctx, q), acts: it.acts || [] };
+            }
+
+            function suggestions() {
+                const byTopic = {
+                    'PDP Junior': ["Necha yoshdan olinadi?", "Qanday yo'nalishlar bor?", "Qanday yoziladi?"],
+                    'PDP School': ["Qaysi sinflar uchun?", "Narxi qancha?", "Manzili qayerda?"],
+                    'PDP University': ["Manzili qayerda?", "BTEC nima?", "Qanday kiriladi?"],
+                    'PDP Academy': ["Qancha davom etadi?", "Onlayn bormi?", "Qanday yo'nalishlar bor?"]
+                };
+                return byTopic[ctx.topic] || ["Junior haqida", "Academy qancha davom etadi?", "Manzillar", "Qaysi biri menga mos?"];
+            }
+
+            return { answer, suggestions, reset: () => { ctx.topic = null; ctx.misses = 0; } };
+        })();
+
+        function scrollToSection(sel) {
+            const el = document.querySelector(sel);
+            if (!el) return;
+            if (window.innerWidth < 640) toggleAiChat(false);
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            el.classList.remove('ai-flash'); void el.offsetWidth; el.classList.add('ai-flash');
+        }
+
+        let aiBusy = false;
+        let aiStarted = false;
+
+        function toggleAiChat(force) {
+            const win = document.getElementById('aiChatWindow');
+            const fab = document.getElementById('aiFab');
+            if (!win) return;
+            const open = typeof force === 'boolean' ? force : win.classList.contains('hidden');
+            win.classList.toggle('hidden', !open);
+            win.classList.toggle('flex', open);
+            if (fab) fab.classList.toggle('open', open);
+            if (fab) fab.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-wand-magic-sparkles';
+            if (open && !aiStarted) { aiStarted = true; botSay("Assalomu alaykum! Men <b>PDP AI</b>. Muassasalar, qabul, manzil yoki yo'nalishlar haqida so'rang — qisqa va aniq javob beraman."); }
+            if (open) setTimeout(() => document.getElementById('aiChatInput')?.focus(), 200);
+        }
+
+        function resetAiChat() {
+            const box = document.getElementById('aiChatMessages');
+            if (box) box.innerHTML = '';
+            AI.reset(); aiStarted = false; aiBusy = false;
+            toggleAiChat(true);
+        }
+
+        function renderSuggestions() {
+            const wrap = document.getElementById('aiSuggest');
+            if (!wrap) return;
+            wrap.innerHTML = '';
+            AI.suggestions().forEach(t => {
+                const b = document.createElement('button');
+                b.type = 'button'; b.textContent = t;
+                b.onclick = () => sendQuickChat(t);
+                wrap.appendChild(b);
+            });
+        }
+
+        function addUserMsg(text) {
+            const box = document.getElementById('aiChatMessages');
+            const d = document.createElement('div');
+            d.className = 'ai-msg user';
+            d.textContent = text;              // foydalanuvchi matni HTML sifatida emas, oddiy matn sifatida
+            box.appendChild(d);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // Javobni harfma-harf "yozib" chiqarish
+        function botSay(html, acts = []) {
+            const box = document.getElementById('aiChatMessages');
+            const status = document.getElementById('aiStatus');
+            aiBusy = true;
+            if (status) status.textContent = 'Yozmoqda…';
+            const typing = document.createElement('div');
+            typing.className = 'ai-typing';
+            typing.innerHTML = '<span></span><span></span><span></span>';
+            box.appendChild(typing);
+            box.scrollTop = box.scrollHeight;
+
+            const plainLen = html.replace(/<[^>]+>/g, '').length;
+            setTimeout(() => {
+                typing.remove();
+                const d = document.createElement('div');
+                d.className = 'ai-msg bot ai-caret';
+                box.appendChild(d);
+                // teglarni buzmasdan matnni bo'laklab chiqarish
+                const tokens = html.match(/<[^>]+>|[^<]/g) || [];
+                let i = 0, out = '';
+                const step = Math.max(1, Math.round(plainLen / 90));
+                const timer = setInterval(() => {
+                    for (let k = 0; k < step && i < tokens.length; ) {
+                        const t = tokens[i++]; out += t; if (t[0] !== '<') k++;
+                    }
+                    d.innerHTML = out;
+                    box.scrollTop = box.scrollHeight;
+                    if (i >= tokens.length) {
+                        clearInterval(timer);
+                        d.classList.remove('ai-caret');
+                        if (acts.length) {
+                            const row = document.createElement('div');
+                            row.className = 'ai-actions';
+                            acts.forEach(a => {
+                                const b = document.createElement('button');
+                                b.type = 'button'; b.textContent = a.label; b.onclick = a.run;
+                                row.appendChild(b);
+                            });
+                            d.appendChild(row);
+                        }
+                        box.scrollTop = box.scrollHeight;
+                        aiBusy = false;
+                        if (status) status.textContent = 'Onlayn · savol bering';
+                        renderSuggestions();
+                    }
+                }, 16);
+            }, 450 + Math.min(700, plainLen * 4));
+        }
+
+        function sendQuickChat(text) {
+            if (aiBusy || !text.trim()) return;
+            const win = document.getElementById('aiChatWindow');
+            if (win && win.classList.contains('hidden')) toggleAiChat(true);
+            addUserMsg(text.trim());
+            const res = AI.answer(text);
+            botSay(res.html, res.acts);
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const inp = document.getElementById('aiChatInput');
+            if (!inp || !inp.value.trim() || aiBusy) return;
+            const val = inp.value.trim().slice(0, 300);
+            inp.value = '';
+            sendQuickChat(val);
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleAiChat(false); });
+
+        function launchConfetti() {
+            const colors = ['#1DB510', '#C6F432', '#04191E'];
+            for (let i = 0; i < 24; i++) {
+                const el = document.createElement('div');
+                el.style.position = 'fixed';
+                el.style.zIndex = '120';
+                el.style.width = '8px';
+                el.style.height = '8px';
+                el.style.borderRadius = '2px';
+                el.style.backgroundColor = colors[i % colors.length];
+                el.style.left = (Math.random() * 90 + 5) + 'vw';
+                el.style.top = '-10px';
+                el.style.transition = 'transform 1.2s ease-out, opacity 1.2s ease-out';
+                document.body.appendChild(el);
+                requestAnimationFrame(() => {
+                    el.style.transform = `translateY(${Math.random() * 75 + 20}vh) rotate(${Math.random() * 360}deg)`;
+                    el.style.opacity = '0';
+                });
+                setTimeout(() => el.remove(), 1250);
+            }
+        }
+
+        // 7. sahifa yuklanganda barcha modullarni ishga tushirish
+        // Ochilish ekrani
+        let splashDone = false;
+        function hideSplash() {
+            if (splashDone) return;
+            splashDone = true;
+            const sp = document.getElementById('splash');
+            if (sp) {
+                sp.classList.add('gone');
+                setTimeout(() => sp.remove(), 1000);
+            }
+            setTimeout(() => document.body.classList.remove('splashing'), 350);
+        }
+        window.addEventListener('load', () => setTimeout(hideSplash, 2700));
+        setTimeout(hideSplash, 6000); // sekin internetda ham uzoq kuttirmaslik uchun
+
+        // Scroll paytida paydo bo'lish (reveal)
+        const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const el = e.target;
+                    el.classList.add('is-in');
+                    revealObserver.unobserve(el);
+                    const d = parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0;
+                    setTimeout(() => el.classList.add('settled'), 750 + d * 1000);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+
+        function markReveal(root = document) {
+            const groups = root.querySelectorAll('section h2, section .eyebrow, section > div > p, .glass-card, .hero-mentor-card');
+            groups.forEach(el => {
+                if (el.classList.contains('reveal') || el.closest('#welcomeSurveyModal, #mentorProfileModal, #aiChatWindow, #pdpToast') || el.classList.contains('intro')) return;
+                const siblings = el.parentElement ? [...el.parentElement.children] : [];
+                const idx = Math.max(0, siblings.indexOf(el));
+                el.style.setProperty('--d', Math.min(idx, 6) * 0.07 + 's');
+                el.classList.add('reveal');
+                if (revealObserver) revealObserver.observe(el); else el.classList.add('is-in');
+            });
+        }
+
+        // Filtr bosilganda yangi chizilgan kartalar ham animatsiya bilan chiqadi
+        ['mentorsGrid', 'heroMentorsGrid', 'studentProjectsGrid'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) new MutationObserver(() => markReveal(el)).observe(el, { childList: true });
+        });
+
+        window.addEventListener('scroll', () => {
+            const h = document.querySelector('header');
+            if (h) h.classList.toggle('scrolled', window.scrollY > 8);
+        }, { passive: true });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!sessionStorage.getItem('pdpFormShown')) {
+                setTimeout(() => { openSurveyModal(); sessionStorage.setItem('pdpFormShown', '1'); }, 9000);
+            }
+            renderHeroMentorsHall();
+            renderMentors('all');
+            renderStudentProjects('all');
+            loadCodeSample('card');
+            renderQuizStep();
+            selectCampus(0);
+            renderFaqs();
+            markReveal();
+            renderSuggestions();
+        });
+    </script>
+</body>
+</html>
